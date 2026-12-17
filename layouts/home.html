@@ -1,14 +1,20 @@
 {{ define "main" }}
+{{ $posts := site.RegularPages.ByDate.Reverse }}
 <div class="hero">
   <div class="wrap">
-    <div>
+    <div class="headline">
       <h1>NoSleep<br><span>Javascript</span><i aria-hidden="true"></i></h1>
       <p>Programming, software design, and tech culture by <a href="/about/">Fran Guijarro</a>.</p>
+      <a class="shuffle" hidden>{{ partial "art" 31 }}Random article {{ partial "icon" "arrow" }}</a>
     </div>
-    <img src="/midnight.webp" fetchpriority="high" width="1536" height="1024" alt="A cat sleeps by a glowing computer above a moonlit city.">
+    <div class="desk">
+      <img src="/midnight.webp" fetchpriority="high" width="1536" height="1024" alt="A tabby cat lounges beside a computer and a mug of coffee above the city.">
+      <button type="button" class="lamp" aria-label="Switch the desk lamp" title="Switch the desk lamp"></button>
+      <button type="button" class="cat" aria-label="Pet the cat" title="Pet the cat">{{ partial "art" 8 }}</button>
+      <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
   </div>
 </div>
-{{ $posts := site.RegularPages.ByDate.Reverse }}
 <section id="articles" class="wrap" aria-labelledby="articles-title">
   <div class="toolbar">
     <h2 id="articles-title">Articles <span aria-live="polite">{{ len $posts }}</span></h2>
@@ -30,15 +36,23 @@
   <div id="archive">
     {{ range $posts }}
       <article data-topic="{{ .Params.topic }}" data-keywords="{{ delimit (.Params.tags | default slice) " " }} {{ .Description }} {{ .Params.author }}">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+        {{ partial "stamp" . }}
         <div>
           <h3><a href="{{ .RelPermalink }}">{{ if .Draft }}[Draft] {{ end }}{{ .Title }}</a></h3>
-          <div class="meta"><span class="topic">{{ .Params.topic | default "Programming" }}</span> <span>{{ .ReadingTime }} min read</span></div>
+          <div class="meta">
+            <span class="topic">{{ .Params.topic | default "Programming" }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <span>{{ math.Max 1 .ReadingTime }} min<span class="suffix"> read</span></span>
+          </div>
         </div>
         {{ partial "icon" "arrow" }}
       </article>
     {{ end }}
   </div>
-  <div id="empty" hidden>No articles match. <button type="button">Clear filters</button></div>
+  <div id="empty" hidden>
+    {{ partial "art" 29 }}
+    <h3>No matching articles</h3>
+    <button type="button">Clear filters</button>
+  </div>
 </section>
 {{ end }}

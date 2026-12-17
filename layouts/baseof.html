@@ -21,7 +21,7 @@
   {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   {{ with resources.Get "site.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 </head>
-<body {{ if .IsHome }}class="home"{{ end }}>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap">
@@ -32,7 +32,7 @@
         <a href="/#articles" {{ if .IsHome }}aria-current="page"{{ end }}>Articles</a>
         <a href="/about/" {{ if .IsSection }}aria-current="page"{{ end }}>About</a>
         <a href="/rss.xml" aria-label="RSS feed">{{ partial "icon" "rss" }}<span>RSS</span></a>
-        <button class="theme" type="button" aria-label="Switch reading theme">{{ partial "icon" "sun" }}{{ partial "icon" "moon" }}</button>
+        <button class="theme" type="button" aria-label="Switch reading theme"><span class="switch" aria-hidden="true"><i></i></span></button>
       </nav>
     </div>
   </header>

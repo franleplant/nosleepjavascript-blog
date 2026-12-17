@@ -1,0 +1,4 @@
+{{- $cell := sub (int .) 1 -}}
+{{- $col := mod $cell 4 -}}
+{{- $row := div (mod $cell 16) 4 -}}
+<span aria-hidden="true" class="art{{ if ge $cell 16 }} second{{ end }}" style="background-position:{{ mul 33.33333 $col }}% {{ mul 33.33333 $row }}%"></span>

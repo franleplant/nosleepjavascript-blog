@@ -17,6 +17,7 @@ Open [localhost:1313](http://localhost:1313) and edit `content/my-first-post/ind
 
 - Change the generated title and date. Write a short description for link previews.
 - Set one `topic` for the archive dropdown. New topics appear automatically. Add optional search terms in `tags`, for example `[react, performance]`.
+- Each new post gets a pixel illustration automatically. To choose one yourself, set `art: 27` for the coffee mug or pick 1 to 32 from [the first sheet](static/objects.webp) and [the second sheet](static/objects-2.webp), counted left to right, row by row.
 - Write Markdown below the second line of three dashes. Start section headings at `##`. Use fenced code blocks with the language after the opening backticks.
 - Put images beside the Markdown and write `![Description](./screenshot.png)`. Only include files intended for publication. Posts allow trusted inline HTML.
 - Leave `draft: true` until the article is ready. Two historical work-in-progress pieces live outside the site under `drafts/`.

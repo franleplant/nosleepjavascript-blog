@@ -1,18 +1,25 @@
 {{ define "main" }}
-<article class="reading">
+<div class="progress" aria-hidden="true"></div>
+<article class="reading post">
   <header class="intro">
     <a href="/#articles" class="back">{{ partial "icon" "arrow" }} All articles</a>
-    <div class="meta" data-topic="{{ .Params.topic }}">
-      <span class="topic">{{ .Params.topic | default "Programming" }}</span>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      <span>{{ .ReadingTime }} min read</span>
+    <div class="by-topic" data-topic="{{ .Params.topic }}">
+      {{ partial "stamp" . }}
+      <div class="meta">
+        <span class="topic">{{ .Params.topic | default "Programming" }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <span>{{ math.Max 1 .ReadingTime }} min<span class="suffix"> read</span></span>
+      </div>
     </div>
     <h1>{{ .Title }}</h1>
-    {{ if eq .Params.author "nacho" }}
-      <a class="author" href="https://github.com/IgnacioAmigo"><img width="36" height="36" alt="" src="/nacho.webp">Ignacio Amigo</a>
-    {{ else }}
-      <a class="author" href="/about/"><img width="36" height="36" alt="" src="/franleplant.webp">Fran Guijarro</a>
-    {{ end }}
+    <div class="byline">
+      {{ if eq .Params.author "nacho" }}
+        <a class="author" href="https://github.com/IgnacioAmigo"><img width="36" height="36" alt="" src="/nacho.webp">Ignacio Amigo</a>
+      {{ else }}
+        <a class="author" href="/about/"><img width="36" height="36" alt="" src="/franleplant.webp">Fran Guijarro</a>
+      {{ end }}
+      <button type="button" class="share" hidden>{{ partial "icon" "link" }}<span aria-live="polite">Copy link</span></button>
+    </div>
   </header>
   {{ if gt (len .Fragments.HeadingsMap) 3 }}
     <details id="table-of-contents">
@@ -21,9 +28,13 @@
     </details>
   {{ end }}
   <div class="prose">{{ .Content }}</div>
+  <div class="endnote">
+    {{ partial "art" 27 }}
+    <a href="#top">Back to top {{ partial "icon" "arrow" }}</a>
+  </div>
   <nav class="neighbors" aria-label="More articles">
-    {{ with .Prev }}<a href="{{ .RelPermalink }}"><span>Older article</span>{{ .Title }}</a>{{ end }}
-    {{ with .Next }}<a href="{{ .RelPermalink }}"><span>Newer article</span>{{ .Title }}</a>{{ end }}
+    {{ with .Prev }}<a href="{{ .RelPermalink }}">{{ partial "stamp" . }}<div><span>Older article</span>{{ .Title }}</div></a>{{ end }}
+    {{ with .Next }}<a href="{{ .RelPermalink }}">{{ partial "stamp" . }}<div><span>Newer article</span>{{ .Title }}</div></a>{{ end }}
   </nav>
 </article>
 {{ end }}

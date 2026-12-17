@@ -11,6 +11,27 @@ theme.addEventListener("click", () => {
   labelTheme()
 })
 
+document.querySelector(".lamp")?.addEventListener("click", () => theme.click())
+const cat = document.querySelector(".cat")
+if (cat) {
+  let timeout
+  cat.addEventListener("click", () => {
+    clearTimeout(timeout)
+    cat.classList.add("loved")
+    for (const heart of cat.getAnimations({subtree: true})) heart.currentTime = 0
+    timeout = setTimeout(() => cat.classList.remove("loved"), 1300)
+  })
+}
+
+function shuffle() {
+  const link = document.querySelector(".shuffle")
+  const posts = document.querySelectorAll("#archive h3 a")
+  if (!link || !posts.length) return
+  link.href = posts[Math.floor(Math.random() * posts.length)].href
+  link.hidden = false
+}
+window.addEventListener("pageshow", shuffle)
+
 function archive(form) {
   const input = form.querySelector("input")
   const topic = form.querySelector("select")
@@ -60,27 +81,66 @@ function archive(form) {
 const filters = document.querySelector(".controls")
 if (filters) archive(filters)
 
+function copyOnClick(button, label, value) {
+  const original = label.textContent
+  let timeout
+  button.addEventListener("click", async () => {
+    clearTimeout(timeout)
+    try {
+      await navigator.clipboard.writeText(value())
+      label.textContent = "Copied!"
+    } catch {
+      label.textContent = "Copy failed"
+    }
+    timeout = setTimeout(() => { label.textContent = original }, 1800)
+  })
+}
+
 if (navigator.clipboard) {
+  const share = document.querySelector(".share")
+  if (share) {
+    share.hidden = false
+    copyOnClick(share, share.querySelector("span"), () => document.querySelector("link[rel=canonical]").href)
+  }
   for (const sample of document.querySelectorAll(".sample")) {
     const copy = document.createElement("button")
     copy.type = "button"
     copy.textContent = "Copy"
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(sample.querySelector("code").textContent)
-        copy.textContent = "Copied!"
-      } catch {
-        copy.textContent = "Copy failed"
-      }
-      setTimeout(() => { copy.textContent = "Copy" }, 1800)
-    })
+    copyOnClick(copy, copy, () => sample.querySelector("code").textContent)
     sample.querySelector(".sample-bar").append(copy)
   }
 }
-function revealHeading() {
-  if (!location.hash) return
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
-  if (target?.tagName === "DETAILS") target.open = true
+
+function contents(panel) {
+  const wide = matchMedia("(min-width:1170px)")
+  function display() {
+    panel.open = wide.matches || location.hash === "#table-of-contents"
+  }
+  display()
+  wide.addEventListener("change", display)
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#table-of-contents") panel.open = true
+  })
+  const items = Array.from(panel.querySelectorAll("a"), link => ({
+    link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+  })).filter(item => item.heading)
+  let current
+  function highlight() {
+    const active = items.findLast(item => item.heading.getBoundingClientRect().top <= 130)?.link
+    if (current === active) return
+    current?.removeAttribute("aria-current")
+    current = active
+    if (!current) return
+    current.setAttribute("aria-current", "location")
+    if (panel.open && wide.matches) {
+      const offset = current.getBoundingClientRect().top - panel.getBoundingClientRect().top
+      if (offset < 0 || offset + current.offsetHeight > panel.clientHeight) {
+        panel.scrollTop += offset - panel.clientHeight / 3
+      }
+    }
+  }
+  highlight()
+  window.addEventListener("scroll", highlight, {passive:true})
 }
-revealHeading()
-window.addEventListener("hashchange", revealHeading)
+const panel = document.querySelector("#table-of-contents")
+if (panel) contents(panel)

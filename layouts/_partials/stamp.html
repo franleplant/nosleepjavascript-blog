@@ -1,0 +1,2 @@
+{{- $fallback := add 27 (mod (hash.FNV32a .File.ContentBaseName) 4) -}}
+{{- partial "art" (or .Params.art (index hugo.Data.art .File.ContentBaseName) $fallback) -}}
