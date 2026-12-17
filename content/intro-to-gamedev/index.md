@@ -2,9 +2,12 @@
 title: Intro to game development with Typescript
 date: "2020-04-13T20:12:03.284Z"
 author: nacho
-description: "Creating a game is easier than ever with all the tools that we have available. This article will hopefully ease you into game development, reviewing both general concepts and specific implementations with the help of robust technologies such as TypeScript and PixiJS by creating a small clone of a pretty well-known game!"
+searchTitle: "Build a dinosaur game with TypeScript and PixiJS"
+description: "Build an endless runner in TypeScript and PixiJS 5. Walk through the game loop, keyboard input, jumps, collision detection and scoring, then try the demo."
 topic: JavaScript
 tags:
+  - browser
+  - javascript
   - gamedev
   - WebGL
   - PixiJS
@@ -18,10 +21,10 @@ If you are like me and are looking into getting out of Google's ecosystem, chanc
 
 I thought we could take this chance to learn a little bit about web-based game development and create a small clone of the game.
 
-You can play the [finished game here](https://ignacioamigo.github.io/dinogame/bin/index.html) and [review the code here](https://github.com/IgnacioAmigo/dinogame). Keep in mind that the code is much more commented on this article since it's meant to be as explicit and educating as possible. Here's what it looks like if you don't feel like clicking the above link:
+You can play the [finished game here](https://igamigo.github.io/dinogame/bin/index.html) and [review the code here](https://github.com/igamigo/dinogame). Keep in mind that the code is much more commented on this article since it's meant to be as explicit and educating as possible. Here's what it looks like if you don't feel like clicking the above link:
 
 <div style="overflow: hidden;">
-  <iframe loading="lazy" title="Dinosaur game" src="https://ignacioamigo.github.io/dinogame/bin/index.html" width="900" height="225"></iframe>
+  <iframe loading="lazy" title="Dinosaur game" src="https://igamigo.github.io/dinogame/bin/index.html" width="900" height="225"></iframe>
 </div>
 Let's dive in!
 

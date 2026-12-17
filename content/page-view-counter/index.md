@@ -2,7 +2,7 @@
 title: Using Azure Functions to create a page view counter
 date: "2019-12-26T22:12:03.284Z"
 author: nacho
-description: "We can extend static sites by creating a simple page view counter that is processed in a serverless manner, and for free. Microsoft Azure provides Functions as a flagship service to do this. Let's explore building it on Visual Studio."
+description: "Build a page view counter for a static blog with Azure Functions and storage. Follow the original Visual Studio example from setup to deployment."
 topic: Engineering
 tags:
   - azure functions
@@ -315,4 +315,4 @@ Right now you should have a working Azure Function that connects to Azure Storag
 
 This was meant to be a simple experiment that served as a good introduction to some Azure services, and to certain concepts related to computing in general. Plus, it shows a simple way in which you could extend your static sites through serverless computing.
 
-Feel free to review the code here: https://github.com/IgnacioAmigo/PageViewCounterBlog.
+Feel free to review the code here: https://github.com/igamigo/PageViewCounterBlog.

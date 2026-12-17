@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
-  {{ $summary := or .Description site.Params.description }}
+  {{ $title := cond .IsHome site.Title (printf "%s | %s" (.Params.searchTitle | default .Title) site.Title) }}
+  {{ $summary := or .Description site.Params.description | strings.TrimSpace }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $summary }}">
   <link rel="canonical" href="{{ .Permalink }}">
@@ -13,6 +13,23 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:image" content="{{ "midnight.webp" | absURL }}">
+  {{ if .IsPage }}
+    {{ $author := index hugo.Data.authors (.Params.author | default "franleplant") }}
+    {{ $published := .Date.Format "2006-01-02T15:04:05Z07:00" }}
+    <meta property="article:published_time" content="{{ $published }}">
+    <script type="application/ld+json">
+      {{ dict
+        "@context" "https://schema.org"
+        "@type" "BlogPosting"
+        "headline" .Title
+        "description" $summary
+        "author" (dict "@type" "Person" "name" $author.name "url" ($author.url | absURL))
+        "datePublished" $published
+        "mainEntityOfPage" .Permalink
+        "articleSection" (.Params.topic | default "Programming")
+      }}
+    </script>
+  {{ end }}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/rss.xml">

@@ -7,6 +7,7 @@ description:
   for bidirectional and secure iframe communication."
 topic: JavaScript
 tags:
+  - browser
   - ibridge
   - typescript
   - javascript

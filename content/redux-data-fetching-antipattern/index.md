@@ -2,7 +2,8 @@
 title: Stop using Redux for Data Fetching, use this instead
 date: "2020-11-10"
 author: franleplant
-description: "Modern tools and technique have superseded using Redux for data fetching, providing a more effective and efficient solution to this problem, reducing the amount of code and decisions we need to make in order to fetch data which is common, day to day, task in modern app development."
+searchTitle: "React Query vs. Redux for data fetching"
+description: "Walk through the work of fetching data with Redux, then see how React Query handles requests and caching with less application code."
 topic: React
 tags:
   - TypeScript

@@ -2,7 +2,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://ignacioamigo.github.io; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://igamigo.github.io; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
 /fonts/*
   Cache-Control: public, max-age=2592000
 /sw.js

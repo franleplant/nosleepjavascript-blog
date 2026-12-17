@@ -2,13 +2,8 @@
 title: How to share React Components between Applications via NPM
 date: "2020-01-21"
 author: franleplant
-description:
-  "In this post we explore in detail how to share React Components which are typically made of a
-  bundle of Javascript, CSS (styles), Images, etc.
-  We explore how to package and bundle the code with Webpack so that it can be published and distributed
-  via a public or private NPM repository and later consumed appropriately.
-  We also analyze different theming strategies for larger Component Libraries and UI Frameworks.
-  And finally we provide a recommended way of packaging your Components in a simple and very flexible way."
+searchTitle: "How to publish reusable React components to npm"
+description: "Bundle React components, CSS and images with Webpack, publish to npm and share a theme across applications. A look at the packaging choices in 2020."
 topic: React
 tags:
   - React

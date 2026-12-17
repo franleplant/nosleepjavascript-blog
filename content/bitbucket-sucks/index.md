@@ -2,7 +2,7 @@
 title: Bitbucket is developer hell
 date: "2020-11-20"
 author: franleplant
-description: "Bitbucket sucks for developers because it was made for managers"
+description: "Why did pull request reviews feel so painful in Bitbucket? A developer's account of lost comments, Markdown formatting and large diffs in 2020."
 topic: Tech culture
 tags:
   - Bitbucket

@@ -2,11 +2,7 @@
 title: The Stoic Developer
 date: "2021-04-22"
 author: franleplant
-description:
-  "Developers are high performance professional thinkers and thus we
-  are particularly susceptible to problems of the mind.
-  Stoicism has helped me greatly to tackle these problems and this
-  is an attempt to help others in the same way."
+description: "How one developer uses Stoic philosophy to deal with stress, impostor syndrome and the feeling that work follows you home."
 topic: Tech culture
 tags:
   - stoicisim

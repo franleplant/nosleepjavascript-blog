@@ -2,9 +2,8 @@
 title: How to create route namespaces with Express
 date: "2020-08-07"
 author: franleplant
-description:
-  "Let's quickly cover how to create namespaces in Express.js, something
-  that is not so evident in the official docs and is farily common."
+searchTitle: "How to group Express routes under a common prefix"
+description: "Use express.Router() and app.use() to group Node.js routes under a shared URL prefix. See a complete example with routes outside the namespace."
 topic: Node.js
 tags:
   - Javascript

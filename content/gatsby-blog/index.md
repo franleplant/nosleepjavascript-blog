@@ -2,10 +2,8 @@
 title: Create a blog with Gatsby.js
 date: "2019-12-23T22:12:03.284Z"
 author: franleplant
-description:
-  "In this post we are going to cover the steps we took to create the nosleepjavascript.com blog
-  in simple, easy, steps using the latest front end technologies: Gatsby.js (JAMstack), NodeJs, React,
-  GraphQL, Javascript, GitHub Pages and GitHub Actions"
+searchTitle: "Building a Gatsby blog with GitHub Pages and Actions"
+description: "How the original NoSleep Javascript blog used Gatsby, Markdown and GraphQL, with automatic deployment to GitHub Pages through GitHub Actions."
 todo:
   - in the future it would be nice to add a section on to how to deploy to azure
 topic: Engineering

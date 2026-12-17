@@ -2,10 +2,8 @@
 title: Essential Investing and Finance for developers
 date: "2020-04-20"
 author: franleplant
-description:
-  "Whether you are working on a fin tech startup or you want to start investing or
-  you simply are curious about the world of investing and finance this post will be for you.
-  We will layout a roadmap to learn the basics and beyond that resembles the path I’ve taken myself."
+searchTitle: "An investing reading list for software developers"
+description: "A developer's path into finance, from three investing books to MIT's Finance Theory I course, with notes on what each resource covers."
 topic: Tech culture
 tags:
   - investing

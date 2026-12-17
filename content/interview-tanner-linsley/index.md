@@ -2,11 +2,8 @@
 title: "Interview with React Query's creator: Tanner Linsley"
 date: 2020-12-18
 author: franleplant
-description:
-  "It is a pleasure to bring you a interview with Tanner Linsley,
-  React Query creator, open source maintainer, dad, family man,
-  religious man and so much more, let’s get to know him and see what he
-  has to say about programming, open source and so much more."
+searchTitle: "Tanner Linsley on creating React Query"
+description: "How did React Query start? In this 2020 interview, Tanner Linsley talks about the idea behind the library, open source work and life as a parent."
 topic: React
 tags:
   - react

@@ -13,10 +13,8 @@
     </div>
     <h1>{{ .Title }}</h1>
     <div class="byline">
-      {{ if eq .Params.author "nacho" }}
-        <a class="author" href="https://github.com/IgnacioAmigo"><img width="36" height="36" alt="" src="/nacho.webp">Ignacio Amigo</a>
-      {{ else }}
-        <a class="author" href="/about/"><img width="36" height="36" alt="" src="/franleplant.webp">Fran Guijarro</a>
+      {{ with index hugo.Data.authors (.Params.author | default "franleplant") }}
+        <a class="author" href="{{ .url }}"><img width="36" height="36" alt="" src="{{ .avatar }}">{{ .name }}</a>
       {{ end }}
       <button type="button" class="share" hidden>{{ partial "icon" "link" }}<span aria-live="polite">Copy link</span></button>
     </div>
@@ -32,9 +30,12 @@
     {{ partial "art" 27 }}
     <a href="#top">Back to top {{ partial "icon" "arrow" }}</a>
   </div>
+  {{ with first 2 (site.RegularPages.Related .) }}
   <nav class="neighbors" aria-label="More articles">
-    {{ with .Prev }}<a href="{{ .RelPermalink }}">{{ partial "stamp" . }}<div><span>Older article</span>{{ .Title }}</div></a>{{ end }}
-    {{ with .Next }}<a href="{{ .RelPermalink }}">{{ partial "stamp" . }}<div><span>Newer article</span>{{ .Title }}</div></a>{{ end }}
+    {{ range . }}
+      <a href="{{ .RelPermalink }}">{{ partial "stamp" . }}<div><span>More in {{ .Params.topic | default "Programming" }}</span>{{ .Title }}</div></a>
+    {{ end }}
   </nav>
+  {{ end }}
 </article>
 {{ end }}

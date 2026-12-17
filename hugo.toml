@@ -23,3 +23,16 @@ guessSyntax = false
 
 [outputs]
 section = ["html"]
+
+[related]
+includeNewer = true
+toLower = true
+threshold = 40
+
+[[related.indices]]
+name = "topic"
+weight = 100
+
+[[related.indices]]
+name = "tags"
+weight = 50

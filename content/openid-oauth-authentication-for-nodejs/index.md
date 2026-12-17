@@ -2,9 +2,8 @@
 title: Authenticating your Node.js app with Google as an OpenId Connect Provider
 date: "2020-10-23"
 author: franleplant
-description:
-  "Let's build the basic boilerplate for OpenId Connect based authencation
-  with Google as Identity provider, persistent session cookies, express middleware in Typescript and Node.js"
+searchTitle: "Google sign-in with OpenID Connect in Node.js"
+description: "Trace Google sign-in through a Node.js app with Express and TypeScript. Follow the redirects, tokens and session cookies in a detailed sequence diagram."
 topic: Node.js
 tags:
   - TypeScript

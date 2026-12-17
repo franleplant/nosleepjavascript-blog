@@ -1,3 +1,9 @@
+/rss /rss.xml 301
+/rss/ /rss.xml 301
+/feed /rss.xml 301
+/feed/ /rss.xml 301
+/feed.xml /rss.xml 301
+/atom.xml /rss.xml 301
 /static/00eafbebb24654033f537f7e4d4c391c/flow2.png /openid-oauth-authentication-for-nodejs/flow2.png 301
 /static/01d3ca0bdad871ffff120730c040bf17/1c72d/img.jpg /why-i-love-jest/img.jpg 301
 /static/01d3ca0bdad871ffff120730c040bf17/1c91a/img.jpg /why-i-love-jest/img.jpg 301

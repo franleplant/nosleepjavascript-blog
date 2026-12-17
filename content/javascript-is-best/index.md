@@ -2,10 +2,8 @@
 title: Javascript is the best programming language in the world
 date: 2021-01-08
 author: franleplant
-description:
-  "On the nature of love and hate for inanimate things such as
-  programming languages and how to take a more objective stance
-  against the vast programming landscape."
+searchTitle: "Is JavaScript the best programming language?"
+description: "What makes JavaScript a good fit for a project? Compare trade-offs in JavaScript, Rust and PHP, from the event loop to memory management."
 topic: JavaScript
 tags:
   - typescript

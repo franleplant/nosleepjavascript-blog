@@ -2,10 +2,8 @@
 title: How to use CSS flex gap in unsupported browsers
 date: "2021-04-23"
 author: franleplant
-description:
-  "Quick post about how to use the CSS gap property
-  with flex layout mode in browsers that still don't support
-  it, like Safari"
+searchTitle: "A CSS flexbox gap fallback for older browsers"
+description: "Recreate flexbox gap with margins in older browsers. Compare the CSS side by side and keep spacing between items without adding space at the edges."
 topic: CSS
 tags:
   - css

@@ -23,7 +23,7 @@ with beginners to understand where they struggle.
 
 ## Contributors
 
-[Ignacio Amigo](https://github.com/IgnacioAmigo) writes about software architecture
+[Ignacio Amigo](https://github.com/igamigo) writes about software architecture
 and game development. You can read his [introduction to game development with TypeScript](/intro-to-gamedev/)
 and his [guide to building a page view counter](/page-view-counter/).
 
