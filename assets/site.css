@@ -241,6 +241,15 @@ details[open] summary .icon {transform:rotate(180deg)}
 .sample-bar {background:#26263a;color:#c0c2dd;font:500 13px var(--mono);padding:12px 20px;gap:18px}
 .sample-bar button:hover {color:#ffda45}
 .prose pre {margin:0;max-width:100%;overflow:auto;padding:20px;tab-size:2;line-height:1.6;font-size:17px}
+.jump-lab {margin:1.5em 0;padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:14px;background:var(--surface);font:500 14px/1.6 var(--mono)}
+.jump-lab svg {width:100%;display:block;margin:.6em 0}
+.jump-lab figcaption {color:var(--text);text-align:center}
+.jump-settings {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.gravity-setting {display:grid;grid-template-columns:auto auto;justify-content:space-between;flex:1;min-width:150px;column-gap:6px}
+.jump-settings input {grid-column:1/-1;width:100%;margin:0;height:32px;accent-color:var(--accent);cursor:pointer}
+.jump-settings output {color:var(--accent)}
+.jump-settings button {align-items:center;justify-content:center;padding:0 22px;height:44px;background:var(--accent);color:var(--bg);font:700 16px var(--display);border-radius:9px}
+.jump-settings button:hover {filter:brightness(1.15)}
 .progress {position:fixed;top:0;left:0;height:3px;background:var(--accent);width:100%;z-index:3;transform-origin:left;transform:scaleX(0)}
 @supports (animation-timeline:scroll()) {
   .progress {animation:read linear both;animation-timeline:scroll(root);animation-range:0% calc(100% - 160px)}

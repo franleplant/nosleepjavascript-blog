@@ -1,9 +1,10 @@
 ---
-title: Intro to game development with Typescript
+title: Intro to game development with TypeScript
 date: "2020-04-13T20:12:03.284Z"
 author: nacho
-searchTitle: "Build a dinosaur game with TypeScript and PixiJS"
-description: "Build an endless runner in TypeScript and PixiJS 5. Walk through the game loop, keyboard input, jumps, collision detection and scoring, then try the demo."
+lastmod: 2026-12-17T10:30:00-03:00
+searchTitle: "TypeScript game tutorial with PixiJS 8 and a live demo"
+description: "Try an interactive jump, download a working TypeScript and PixiJS 8 example, then build a dinosaur runner with input, scoring and collision detection."
 topic: JavaScript
 tags:
   - browser
@@ -13,6 +14,45 @@ tags:
   - PixiJS
   - TypeScript
   - rendering
+---
+
+## Try a jump in TypeScript and PixiJS 8
+
+**Editor's update.** Ignacio's [original dinosaur game](#introduction) uses PixiJS 5. To try the physics on a current setup, start with one jump. Keep launch speed fixed at 420 pixels per second and change gravity. The dotted line shows where the center of the player travels at a horizontal speed of 300 pixels per second.
+
+{{< jump >}}
+
+At 900 px/s² the jump peaks at 98 pixels and lasts about 0.93 seconds. Double gravity and both numbers halve. A 60-pixel obstacle that was easy to clear is suddenly impossible. The player still takes off at exactly the same speed.
+
+Here's the whole calculation for the height above the ground. The clock starts when you jump.
+
+```ts
+function height(t: number, speed: number, gravity: number) {
+  return Math.max(0, speed * t - gravity * t * t / 2)
+}
+```
+
+### Run the example
+
+Use Node.js 24 and an empty working directory. The [Vite TypeScript starter](https://vite.dev/guide/) supplies the HTML and the development server.
+
+```sh
+npm create vite@7 jump-demo -- --template vanilla-ts
+cd jump-demo
+npm install
+npm install pixi.js@8
+```
+
+Save both downloads in `src/`, replacing the starter's `main.ts`. Run `npm run dev`, open the local URL it prints, and tap the canvas or press Space. The player jumps in place so you can isolate the vertical motion. Try changing `jump(420, 900)` to `jump(420, 1800)`.
+
+Three details matter when adapting the rest of the tutorial to [PixiJS 8](https://pixijs.com/8.x/guides/migrations/v8).
+
+1. Create an `Application`, await `app.init(options)`, then mount `app.canvas`.
+2. A [ticker](https://pixijs.download/release/docs/ticker.Ticker.html) callback receives the ticker object. Add `ticker.deltaMS / 1000` to elapsed seconds. Counting frames would make a 120 Hz screen run the same jump twice as fast as a 60 Hz screen.
+3. Canvas coordinates increase downward. Subtract the calculated height from the floor's Y coordinate. In the download the player's origin is at its feet, so zero height puts it exactly on the floor.
+
+Once the jump feels right, add [obstacles](#obstacles) and [collision checks](#collisions). The original tutorial and its code follow.
+
 ---
 
 ## Introduction

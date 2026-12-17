@@ -303,7 +303,9 @@ it to:
 
 ## Do this instead!
 
-Enter [react-query](https://react-query.tanstack.com/).
+Enter [react-query](https://tanstack.com/query/latest/docs/framework/react/overview).
+
+> In [the interview with Tanner Linsley](/interview-tanner-linsley/#how-did-you-come-up-with-the-idea-for-react-query), he explains how working with Redux led him to build React Query.
 
 > There is one alternative built on top of Redux called [redux-query](https://amplitude.github.io/redux-query/).
 > I've used it extensively and although it is an improvement over pure Redux,

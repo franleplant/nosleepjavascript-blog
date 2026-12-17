@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $posts := site.RegularPages.ByDate.Reverse }}
+{{ $posts := site.RegularPages.ByLastmod.Reverse }}
 <div class="hero">
   <div class="wrap">
     <div class="headline">
@@ -35,13 +35,13 @@
   </div>
   <div id="archive">
     {{ range $posts }}
-      <article data-topic="{{ .Params.topic }}" data-keywords="{{ delimit (.Params.tags | default slice) " " }} {{ .Description }} {{ .Params.author }}">
+      <article data-topic="{{ .Params.topic }}" data-keywords="{{ delimit (.Params.tags | default slice) " " }} {{ .Description }} {{ .Params.searchTitle }} {{ .Params.author }}">
         {{ partial "stamp" . }}
         <div>
           <h3><a href="{{ .RelPermalink }}">{{ if .Draft }}[Draft] {{ end }}{{ .Title }}</a></h3>
           <div class="meta">
             <span class="topic">{{ .Params.topic | default "Programming" }}</span>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ if .Lastmod.After .Date }}Updated {{ end }}{{ .Lastmod.Format "Jan 2, 2006" }}</time>
             <span>{{ math.Max 1 .ReadingTime }} min<span class="suffix"> read</span></span>
           </div>
         </div>

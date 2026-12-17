@@ -2,8 +2,9 @@
 title: Javascript is the best programming language in the world
 date: 2021-01-08
 author: franleplant
-searchTitle: "Is JavaScript the best programming language?"
-description: "What makes JavaScript a good fit for a project? Compare trade-offs in JavaScript, Rust and PHP, from the event loop to memory management."
+lastmod: 2026-12-17T10:30:00-03:00
+searchTitle: "Is JavaScript a good programming language?"
+description: "Is JavaScript a good fit for your project? Run a short event loop experiment and compare trade-offs in JavaScript, Rust and PHP."
 topic: JavaScript
 tags:
   - typescript
@@ -176,6 +177,31 @@ it has added [traits][33], has [increased its performance][34],
 and with modern frameworks such as [Laravel][32] developers can actually write
 very decent programs with it. And let's not mention the amount of community
 support, pervasive cheap hosting and more that it has.
+
+## Is JavaScript a good fit for this job?
+
+**Editor's example.** Consider two versions of the same photo gallery. One waits on a server to send 100 thumbnails. The other has to resize 100 large photos in the browser. Both have a progress bar. The second progress bar can freeze even if the resizing function is marked `async`.
+
+Try this in a browser console. Predict the order of the three messages first.
+
+```js
+async function prepare() {
+  console.log("A")
+  await Promise.resolve()
+  console.log("B")
+}
+
+prepare()
+console.log("C")
+```
+
+The order is **A, C, B**. The call starts immediately, pauses at `await`, and schedules the rest as a [microtask](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide). Try removing the `await` line. Now B runs before C.
+
+Here's the catch for the gallery. In the second version, replacing B with a long loop still occupies the main thread. An already resolved promise gives other JavaScript a turn without guaranteeing the browser a chance to paint. For expensive pixel processing, try a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers). Measure how long the UI takes to respond while the work runs.
+
+Waiting for data and computing pixels call for different designs even in the same language. For another example where timing matters, [try the interactive jump in TypeScript](/intro-to-gamedev/#jump-lab). A frame that arrives late and a jump that takes twice as long are two different bugs.
+
+---
 
 ## Problem space framework
 

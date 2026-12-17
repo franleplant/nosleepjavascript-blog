@@ -8,6 +8,9 @@
       <div class="meta">
         <span class="topic">{{ .Params.topic | default "Programming" }}</span>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        {{ if .Lastmod.After .Date }}
+          <span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>
+        {{ end }}
         <span>{{ math.Max 1 .ReadingTime }} min<span class="suffix"> read</span></span>
       </div>
     </div>

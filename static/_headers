@@ -5,5 +5,11 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://igamigo.github.io; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
 /fonts/*
   Cache-Control: public, max-age=2592000
+/intro-to-gamedev/*.ts
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment
+/openid-oauth-authentication-for-nodejs/google-login.mjs
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment
 /sw.js
   Cache-Control: no-cache

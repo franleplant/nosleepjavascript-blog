@@ -2,8 +2,9 @@
 title: "Interview with React Query's creator: Tanner Linsley"
 date: 2020-12-18
 author: franleplant
-searchTitle: "Tanner Linsley on creating React Query"
-description: "How did React Query start? In this 2020 interview, Tanner Linsley talks about the idea behind the library, open source work and life as a parent."
+lastmod: 2026-12-17T10:30:00-03:00
+searchTitle: "Tanner Linsley interview on React Query and open source"
+description: "Tanner Linsley explains how Redux, React Hooks and Draqula led him to create React Query, and how he balanced a startup with open source work."
 topic: React
 tags:
   - react
@@ -12,6 +13,18 @@ tags:
   - data-fetching
   - cache
   - react hooks
+---
+
+**From the archive · December 2020**
+
+What pushed Tanner Linsley to build React Query? He'd spent years using Redux. Hooks gave him an API he liked. The last piece came from a small GraphQL client called Draqula. [Jump straight to Tanner's account](#how-did-you-come-up-with-the-idea-for-react-query).
+
+The conversation took place before React Query became part of [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview). Tanner's answers below are the original interview. The questions also cover the work behind the library.
+
+- [How he taught himself to program](#for-those-who-might-not-know-you-tell-us-about-yourself)
+- [What a working day looked like](#how-does-your-day-look-like-how-is-your-life-work-balance)
+- [How he balanced paid and unpaid work](#how-do-you-balance-unpaid-work-and-paid-work)
+
 ---
 
 Welcome to the interview with React-Query's creator Tanner Linsley,
@@ -49,7 +62,7 @@ things look better but many of
 the mentioned problems still stand.
 
 I have explored this in more details in a previous post:
-[Stop using Redux for Data Fetching, use this instead](https://nosleepjavascript.com/redux-data-fetching-antipattern)
+[Stop using Redux for Data Fetching, use this instead](/redux-data-fetching-antipattern/)
 
 Since I didn’t find any existing solutions,
 I started designing my own and these were
@@ -65,7 +78,7 @@ some of the core characteristics it had:
 
 And what I have designed and was about to start coding
 ended up already existing and being Tanner’s
-[react-query](https://react-query.tanstack.com/),
+[react-query](https://tanstack.com/query/latest/docs/framework/react/overview),
 a smart, small, simple, battle tested, typescript based (currently)
 library of my dreams that was far beyond my original
 design and far beyond what I’ve probably could have made by myself.
@@ -129,7 +142,7 @@ then that’s also fine. Just keep moving forward.
 
 ### How did you come up with the idea for react-query?
 
-The pains that inspired [React Query](https://react-query.tanstack.com/)
+The pains that inspired [React Query](https://tanstack.com/query/latest/docs/framework/react/overview)
 were years in the making, even before hooks.
 I was a heavy Redux user for a long time,
 but when hooks came out, I knew they would

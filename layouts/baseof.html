@@ -17,18 +17,22 @@
     {{ $author := index hugo.Data.authors (.Params.author | default "franleplant") }}
     {{ $published := .Date.Format "2006-01-02T15:04:05Z07:00" }}
     <meta property="article:published_time" content="{{ $published }}">
-    <script type="application/ld+json">
-      {{ dict
-        "@context" "https://schema.org"
-        "@type" "BlogPosting"
-        "headline" .Title
-        "description" $summary
-        "author" (dict "@type" "Person" "name" $author.name "url" ($author.url | absURL))
-        "datePublished" $published
-        "mainEntityOfPage" .Permalink
-        "articleSection" (.Params.topic | default "Programming")
-      }}
-    </script>
+    {{ $post := dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" $summary
+      "author" (dict "@type" "Person" "name" $author.name "url" ($author.url | absURL))
+      "datePublished" $published
+      "mainEntityOfPage" .Permalink
+      "articleSection" (.Params.topic | default "Programming")
+    }}
+    {{ if .Lastmod.After .Date }}
+      {{ $modified := .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}
+      {{ $post = merge $post (dict "dateModified" $modified) }}
+      <meta property="article:modified_time" content="{{ $modified }}">
+    {{ end }}
+    <script type="application/ld+json">{{ $post }}</script>
   {{ end }}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,6 +41,11 @@
   {{ with resources.Get "theme.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
   {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   {{ with resources.Get "site.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+  {{ if .HasShortcode "jump" }}
+    {{ with resources.Get "jump-demo.ts" | js.Build (dict "minify" true) | fingerprint }}
+      <script src="{{ .RelPermalink }}" defer></script>
+    {{ end }}
+  {{ end }}
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>

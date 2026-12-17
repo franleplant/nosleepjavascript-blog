@@ -16,6 +16,7 @@ make preview
 Open [localhost:1313](http://localhost:1313) and edit `content/my-first-post/index.md`. The folder name is the public URL, so keep it stable. Preview includes drafts and future posts. Save the file to reload the browser.
 
 - Change the generated title and date. Write a short description for search results and link previews. An optional `searchTitle` sets a shorter browser and share title while keeping the original headline in the article and RSS.
+- For a substantive update, set `lastmod: YYYY-MM-DD` to the actual revision date and leave `date` alone. The archive orders posts by latest revision, article pages show both dates, and the feed keeps the original publication dates.
 - Set one `topic` for the archive dropdown. New topics appear automatically. Add optional search terms in `tags`, for example `[react, performance]`. Hugo uses both fields to suggest related reading.
 - Each new post gets a pixel illustration automatically. To choose one yourself, set `art: 27` for the coffee mug or pick 1 to 32 from [the first sheet](static/objects.webp) and [the second sheet](static/objects-2.webp), counted left to right, row by row.
 - Write Markdown below the second line of three dashes. Start section headings at `##`. Use fenced code blocks with the language after the opening backticks.

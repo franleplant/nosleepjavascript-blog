@@ -1,0 +1,24 @@
+{{- $model := resources.Get "jump.ts" | resources.Copy "intro-to-gamedev/jump.ts" -}}
+<figure class="jump-lab" id="jump-lab" hidden>
+  <div class="jump-settings">
+    <div class="gravity-setting">
+      <label for="gravity">Gravity</label> <output for="gravity">900 px/s²</output>
+      <input id="gravity" type="range" min="600" max="1800" step="50" value="900">
+    </div>
+    <button type="button">Jump</button>
+  </div>
+  <svg viewBox="0 0 480 200" aria-hidden="true">
+    <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="currentColor" opacity=".25"/>
+    </pattern></defs>
+    <rect width="480" height="180" fill="url(#dots)"/>
+    <path d="M16 180H464" stroke="currentColor" stroke-width="2"/>
+    <path class="trace" stroke="var(--link)" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+    <g class="jumper">
+      <rect x="-12" y="-24" width="24" height="24" rx="4" fill="var(--accent)"/>
+      <path d="M-4 -16v6 M5 -16v6" stroke="var(--bg)" stroke-width="4"/>
+    </g>
+  </svg>
+  <figcaption aria-live="polite"></figcaption>
+</figure>
+<p>Download the two source files <a href="{{ $model.RelPermalink }}" download="jump.ts">jump.ts</a> and <a href="{{ .Page.RelPermalink }}main.ts" download="main.ts">main.ts</a>.</p>

@@ -2,8 +2,9 @@
 title: How to create route namespaces with Express
 date: "2020-08-07"
 author: franleplant
-searchTitle: "How to group Express routes under a common prefix"
-description: "Use express.Router() and app.use() to group Node.js routes under a shared URL prefix. See a complete example with routes outside the namespace."
+lastmod: 2026-12-17T10:30:00-03:00
+searchTitle: "Express 5 route prefixes and nested routers"
+description: "Group Express routes under /api with Router and app.use. Try a nested route and see when mergeParams is required to access a parent parameter."
 topic: Node.js
 tags:
   - Javascript
@@ -12,6 +13,32 @@ tags:
   - Express
   - Namespace
   - Router
+---
+
+## A route prefix in Express 5
+
+Mount the router once, then write each route relative to its mount point. For example, the handler for `/api/teams/7/dogs/42` only needs to declare `/dogs/:dogId`.
+
+```js
+import express from "express"
+
+const app = express()
+const team = express.Router({ mergeParams: true })
+
+team.get("/dogs/:dogId", (req, res) => {
+  res.json(req.params)
+})
+
+app.use("/api/teams/:teamId", team)
+app.listen(3000, "127.0.0.1")
+```
+
+Save this as `routes.mjs`, run `npm install express@5`, then `node routes.mjs`. In a second terminal run `curl http://127.0.0.1:3000/api/teams/7/dogs/42`. Both IDs arrive as strings.
+
+Now remove `mergeParams: true` and restart. The request still matches, but only `dogId` reaches the handler. The parent router owns `teamId`. [Express documents this option](https://expressjs.com/en/guide/routing/#express-router) for exactly that case. For a constant prefix like `/api`, a plain `express.Router()` is enough.
+
+A common place to use this pattern is [Google sign-in with Express](/openid-oauth-authentication-for-nodejs/). Mount a router at `/auth` and give it two handlers, `/login` and `/callback`.
+
 ---
 
 This is going to be a quick post about solving the

@@ -2,8 +2,9 @@
 title: How to use CSS flex gap in unsupported browsers
 date: "2021-04-23"
 author: franleplant
-searchTitle: "A CSS flexbox gap fallback for older browsers"
-description: "Recreate flexbox gap with margins in older browsers. Compare the CSS side by side and keep spacing between items without adding space at the edges."
+lastmod: 2026-12-17T10:30:00-03:00
+searchTitle: "CSS flexbox gap support and a margin fallback"
+description: "Check flex gap support in a browser with a two-item test. Learn why @supports can get it wrong and how to use margins on older Safari versions."
 topic: CSS
 tags:
   - css
@@ -11,6 +12,32 @@ tags:
   - gap
   - layout
   - safari
+---
+
+## Does this browser support flex gap?
+
+Use `gap` directly for modern browsers. [Safari added flexbox gap in 14.1](https://webkit.org/blog/11648/new-webkit-features-in-safari-14-1/). One trap when maintaining a site for older devices is that `@supports (gap: 1px)` can succeed because the browser understands grid gap. It says nothing about the layout of your flex items.
+
+Here's a small test you can paste into a browser console. Two one-pixel items and one pixel of space should make a column three pixels tall.
+
+```js
+function supportsFlexGap() {
+  const column = document.createElement("div")
+  column.style.cssText = "all:initial;position:absolute;display:flex;flex-direction:column;row-gap:1px;visibility:hidden"
+  const item = document.createElement("div")
+  item.style.cssText = "all:initial;height:1px"
+  column.append(item, item.cloneNode())
+  document.body.append(column)
+  const supported = column.offsetHeight === 3
+  column.remove()
+  return supported
+}
+
+supportsFlexGap()
+```
+
+If the test returns `false`, use the [margin fallback](#without-flex-gap) below. For a 10-pixel gap each neighbor supplies 5 pixels. Keep those margins off when native gap is active or the spaces will double.
+
 ---
 
 I recently have been writing a decent amount of CSS and
@@ -28,8 +55,7 @@ It turns out that the `gap` property can also be used with
 [flex layout](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 and it solves so many problems!
 
-But there are still some browsers that don't support the `gap` property while
-using the `flex layout` among which you can find `safari`,
+Older browsers such as Safari before 14.1 lack `gap` support in flex layouts,
 see [compatibility table](https://developer.mozilla.org/en-US/docs/Web/CSS/gap#browser_compatibility),
 so below there is a really easy method to simulate the gap between flex box items.
 

@@ -1,9 +1,10 @@
 ---
-title: Authenticating your Node.js app with Google as an OpenId Connect Provider
+title: Authenticating your Node.js app with Google as an OpenID Connect Provider
 date: "2020-10-23"
 author: franleplant
-searchTitle: "Google sign-in with OpenID Connect in Node.js"
-description: "Trace Google sign-in through a Node.js app with Express and TypeScript. Follow the redirects, tokens and session cookies in a detailed sequence diagram."
+lastmod: 2026-12-17T10:30:00-03:00
+searchTitle: "Google login in Node.js with openid-client v6 and Express"
+description: "Migrate Issuer.discover to openid-client v6. Run a local Google sign-in example with Express 5, PKCE, state, nonce and a server-side session."
 topic: Node.js
 tags:
   - TypeScript
@@ -30,6 +31,54 @@ seoFooter:
   - implementing SSO via openId.
   - understanding OpenId Connect by building an app.
   - Implementing SSO with Google OpenId Connect.
+---
+
+## Google sign-in with openid-client v6
+
+If Node says `openid-client` has no export named `Issuer`, check the installed version with `npm ls openid-client`. The [v6 rewrite](https://github.com/panva/openid-client/releases/tag/v6.0.0) replaced the class-based API used in the original article. Here's the change at startup.
+
+```js
+import * as oidc from 'openid-client'
+
+const config = await oidc.discovery(
+  new URL('https://accounts.google.com'),
+  process.env.GOOGLE_CLIENT_ID,
+  process.env.GOOGLE_CLIENT_SECRET
+)
+```
+
+Keep that configuration for the life of the server. Everything that identifies a particular login attempt belongs in that browser's session.
+
+| In the original code | In v6 |
+| --- | --- |
+| `Issuer.discover` and `new issuer.Client` | `oidc.discovery` returns the configuration |
+| `client.authorizationUrl` | `oidc.buildAuthorizationUrl` builds a URL for the browser |
+| `client.callback` | `oidc.authorizationCodeGrant` takes the callback URL and the checks for this login |
+| `tokenSet.claims()` | `tokens.claims()` reads the validated ID token claims after the grant |
+
+### Run a local example
+
+[Download google-login.mjs](/openid-oauth-authentication-for-nodejs/google-login.mjs) into an empty directory. The example uses Node.js 24, Express 5 and a Google OAuth client of type **Web application**. In Google's [web client settings](https://developers.google.com/identity/protocols/oauth2/web-server), register exactly `http://127.0.0.1:3000/auth/callback`. Using `localhost` in one place and `127.0.0.1` in the other changes the redirect URI and cookie host.
+
+```sh
+npm init -y
+npm install express@5 express-session@1 openid-client@6
+```
+
+Put `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in a private, untracked `.env` file, one `NAME=value` per line. Run `node --env-file=.env google-login.mjs` and open `http://127.0.0.1:3000/`. A visit to `/private` returns 401 before sign-in. Sign in, check the private page, then sign out and try that URL again.
+
+### What has to survive the redirect?
+
+Follow one browser tab from [the first redirect to the callback](#bonus-the-complete-sequence-diagram-of-oidc-authentication). If you [mount your router under a prefix](/express-route-namespace/), include it in the registered callback path. The example gives each attempt five minutes and keeps three values on the server.
+
+- **State** ties the callback to the browser that started this login.
+- **The PKCE verifier** stays on the server. Its S256 challenge travels with the authorization request. The server supplies the verifier when exchanging the code.
+- **Nonce** ties the returned ID token to this login attempt.
+
+The [grant checks](https://github.com/panva/openid-client/blob/main/examples/oidc.ts) run before the app rotates the session ID. The app stores the issuer and [Google's stable subject identifier](https://developers.google.com/identity/openid-connect/openid-connect#obtainuserinfo). The cookie carries an opaque session ID. This example asks only for `openid`, so don't expect a profile photo or an email address.
+
+**Local demo only.** Restarting the process clears sessions. Use HTTPS, secure cookies, a persistent signing secret and a [production session store](https://expressjs.com/en/resources/middleware/session.html) for deployment. Keep the 2020 examples below for the diagrams and design discussion. Their private token-validation call and cookie format are obsolete.
+
 ---
 
 ## Introduction
