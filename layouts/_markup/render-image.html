@@ -1,0 +1,12 @@
+{{- $image := .Page.Resources.Get (strings.TrimPrefix "./" .Destination) -}}
+{{- if $image -}}
+  {{- $display := $image -}}
+  {{- if ne $image.MediaType.SubType "svg" -}}
+    {{- if and (ne $image.MediaType.SubType "gif") (gt $image.Width 1440) -}}
+      {{- $display = $image.Resize "1440x webp q90" -}}
+    {{- end -}}
+  {{- end -}}
+  <img src="{{ $display.RelPermalink }}" alt="{{ .PlainText }}" loading="lazy"{{ if ne $display.MediaType.SubType "svg" }} width="{{ $display.Width }}" height="{{ $display.Height }}"{{ end }}>
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}

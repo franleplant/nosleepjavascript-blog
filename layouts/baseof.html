@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  {{ $summary := or .Description site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $summary }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $summary }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:image" content="{{ "midnight.webp" | absURL }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/rss.xml">
+  <link rel="preload" href="/fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  {{ with resources.Get "theme.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "site.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+</head>
+<body {{ if .IsHome }}class="home"{{ end }}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="NoSleep Javascript home">
+        <img src="/logo_inverted.svg" alt="NoSleep Javascript" width="146" height="53">
+      </a>
+      <nav aria-label="Main">
+        <a href="/#articles" {{ if .IsHome }}aria-current="page"{{ end }}>Articles</a>
+        <a href="/about/" {{ if .IsSection }}aria-current="page"{{ end }}>About</a>
+        <a href="/rss.xml" aria-label="RSS feed">{{ partial "icon" "rss" }}<span>RSS</span></a>
+        <button class="theme" type="button" aria-label="Switch reading theme">{{ partial "icon" "sun" }}{{ partial "icon" "moon" }}</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap site-footer">
+    <a href="/" class="signature"><img alt="" width="25" height="28" src="/logo_min_inverted.svg"> NoSleep Javascript</a>
+    <a href="https://github.com/franleplant">GitHub</a>
+    <a href="mailto:nosleeptechblog@gmail.com">Email</a>
+    <a href="/rss.xml">RSS</a>
+  </footer>
+</body>
+</html>

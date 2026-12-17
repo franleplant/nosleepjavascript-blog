@@ -1,0 +1,9 @@
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://ignacioamigo.github.io; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/sw.js
+  Cache-Control: no-cache

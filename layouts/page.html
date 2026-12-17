@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="reading">
+  <header class="intro">
+    <a href="/#articles" class="back">{{ partial "icon" "arrow" }} All articles</a>
+    <div class="meta" data-topic="{{ .Params.topic }}">
+      <span class="topic">{{ .Params.topic | default "Programming" }}</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <span>{{ .ReadingTime }} min read</span>
+    </div>
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Params.author "nacho" }}
+      <a class="author" href="https://github.com/IgnacioAmigo"><img width="36" height="36" alt="" src="/nacho.webp">Ignacio Amigo</a>
+    {{ else }}
+      <a class="author" href="/about/"><img width="36" height="36" alt="" src="/franleplant.webp">Fran Guijarro</a>
+    {{ end }}
+  </header>
+  {{ if gt (len .Fragments.HeadingsMap) 3 }}
+    <details id="table-of-contents">
+      <summary>On this page {{ partial "icon" "down" }}</summary>
+      {{ .TableOfContents }}
+    </details>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+  <nav class="neighbors" aria-label="More articles">
+    {{ with .Prev }}<a href="{{ .RelPermalink }}"><span>Older article</span>{{ .Title }}</a>{{ end }}
+    {{ with .Next }}<a href="{{ .RelPermalink }}"><span>Newer article</span>{{ .Title }}</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

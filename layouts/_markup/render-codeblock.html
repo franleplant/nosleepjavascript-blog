@@ -1,0 +1,5 @@
+{{- $block := transform.HighlightCodeBlock . -}}
+<div class="sample">
+  <div class="sample-bar"><span>{{ or .Attributes.title .Type "Code" }}</span></div>
+  {{ $block.Wrapped }}
+</div>

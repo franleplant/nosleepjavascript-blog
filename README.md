@@ -1,106 +1,41 @@
-![](https://github.com/franleplant/nosleepjavascript-blog/workflows/gatsby-publish/badge.svg)
+# NoSleep Javascript
 
-Useful links
+[Read the blog](https://nosleepjavascript.com/) · [Subscribe by RSS](https://nosleepjavascript.com/rss.xml)
 
-- https://www.alexa.com/siteinfo/nehalist.io
-- https://franleplant.github.io/fin-blog/new-beginnings/
-- logo color `#fdd617`
-- nice contrasting color `#cb48b7`
+Hugo builds static pages from Markdown. Cloudflare Workers Static Assets serves them directly. Reading and navigation work with JavaScript disabled. A small script adds archive search, topic filters, a reading theme toggle, and code copying.
 
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
-<p align="center">
-  <a href="https://www.gatsbyjs.org">
-    <img alt="Gatsby" src="https://www.gatsbyjs.org/monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby's blog starter
-</h1>
+## Write a post
 
-Kick off your project with this blog boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+Run these commands at the root of this checkout. A fresh Mac checkout needs Hugo and Make. Use `brew install hugo` if Hugo isn't installed. This checkout also supports an ignored local binary at `.bin/hugo`.
 
-_Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.org/docs/gatsby-starters/)._
+```sh
+make new slug=my-first-post
+make preview
+```
 
-## 🚀 Quick start
+Open [localhost:1313](http://localhost:1313) and edit `content/my-first-post/index.md`. The folder name is the public URL, so keep it stable. Preview includes drafts and future posts. Save the file to reload the browser.
 
-1.  **Create a Gatsby site.**
+- Change the generated title and date. Write a short description for link previews.
+- Set one `topic` for the archive dropdown. New topics appear automatically. Add optional search terms in `tags`, for example `[react, performance]`.
+- Write Markdown below the second line of three dashes. Start section headings at `##`. Use fenced code blocks with the language after the opening backticks.
+- Put images beside the Markdown and write `![Description](./screenshot.png)`. Only include files intended for publication. Posts allow trusted inline HTML.
+- Leave `draft: true` until the article is ready. Two historical work-in-progress pieces live outside the site under `drafts/`.
 
-    Use the Gatsby CLI to create a new site, specifying the blog starter.
+## Publish
 
-    ```shell
-    # create a new Gatsby site using the blog starter
-    gatsby new my-blog-starter https://github.com/gatsbyjs/gatsby-starter-blog
-    ```
+Set `draft: false` and check the post date. A future date requires another build once that date has passed. Stop preview with Ctrl+C. Publishing uses Git, Node with npx, and Cloudflare Wrangler. The first time on a new machine, sign in with `npx wrangler@4 login`.
 
-1.  **Start developing.**
+```sh
+git add content/my-first-post
+git commit -m "Publish my first post"
+make publish
+```
 
-    Navigate into your new site’s directory and start it up.
+`make publish` builds with warnings treated as errors, checks for a clean `develop` checkout, pushes that branch to GitHub, and deploys to Cloudflare. A Git push alone does not publish the website. Use `make build` to test locally without publishing.
 
-    ```shell
-    cd my-blog-starter/
-    gatsby develop
-    ```
+## Site files
 
-1.  **Open the source code and start editing!**
-
-    Your site is now running at `http://localhost:8000`!
-
-    _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.org/tutorial/part-five/#introducing-graphiql)._
-
-    Open the `my-blog-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
-
-## 🧐 What's inside?
-
-A quick look at the top-level files and directories you'll see in a Gatsby project.
-
-    .
-    ├── node_modules
-    ├── src
-    ├── .gitignore
-    ├── .prettierrc
-    ├── gatsby-browser.js
-    ├── gatsby-config.js
-    ├── gatsby-node.js
-    ├── gatsby-ssr.js
-    ├── LICENSE
-    ├── package-lock.json
-    ├── package.json
-    └── README.md
-
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
-
-2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
-
-3.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
-
-4.  **`.prettierrc`**: This is a configuration file for [Prettier](https://prettier.io/). Prettier is a tool to help keep the formatting of your code consistent.
-
-5.  **`gatsby-browser.js`**: This file is where Gatsby expects to find any usage of the [Gatsby browser APIs](https://www.gatsbyjs.org/docs/browser-apis/) (if any). These allow customization/extension of default Gatsby settings affecting the browser.
-
-6.  **`gatsby-config.js`**: This is the main configuration file for a Gatsby site. This is where you can specify information about your site (metadata) like the site title and description, which Gatsby plugins you’d like to include, etc. (Check out the [config docs](https://www.gatsbyjs.org/docs/gatsby-config/) for more detail).
-
-7.  **`gatsby-node.js`**: This file is where Gatsby expects to find any usage of the [Gatsby Node APIs](https://www.gatsbyjs.org/docs/node-apis/) (if any). These allow customization/extension of default Gatsby settings affecting pieces of the site build process.
-
-8.  **`gatsby-ssr.js`**: This file is where Gatsby expects to find any usage of the [Gatsby server-side rendering APIs](https://www.gatsbyjs.org/docs/ssr-apis/) (if any). These allow customization of default Gatsby settings affecting server-side rendering.
-
-9.  **`LICENSE`**: Gatsby is licensed under the MIT license.
-
-10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your project. **(You won’t change this file directly).**
-
-11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
-
-12. **`README.md`**: A text file containing useful reference information about your project.
-
-## 🎓 Learning Gatsby
-
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.org/). Here are some places to start:
-
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.org/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
-
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
-
-## 💫 Deploy
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-blog)
-
-<!-- AUTO-GENERATED-CONTENT:END -->
+- `content/about/_index.md` contains the About page. Article bylines default to Fran Guijarro. Use `author: nacho` for Ignacio Amigo.
+- `layouts/` holds the HTML and RSS templates. `assets/` holds CSS and JavaScript. The logo, art, and licensed fonts live under `static/`.
+- `wrangler.jsonc` routes both proxied hostnames to the static files in `public/`. Cloudflare redirects HTTP to HTTPS and www to the root domain. Keep those DNS records proxied. The old GitHub Pages project is outside the deployment workflow.
+- `static/_redirects` preserves old image links. `static/sw.js` unregisters the legacy Gatsby offline cache for returning readers.

@@ -1,0 +1,25 @@
+baseURL = "https://nosleepjavascript.com/"
+title = "NoSleep Javascript"
+timeZone = "America/Argentina/Buenos_Aires"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+description = "Fran Guijarro writes about programming, software design, and tech culture."
+
+[outputFormats.rss]
+baseName = "rss"
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+
+[markup.highlight]
+style = "catppuccin-mocha"
+guessSyntax = false
+
+[outputs]
+section = ["html"]

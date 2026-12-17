@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="reading">
+  <header class="intro">
+    <a href="/#articles" class="back">{{ partial "icon" "arrow" }} All articles</a>
+    <h1>{{ .Title }}</h1>
+    <img class="portrait" alt="Fran Guijarro" width="100" height="100" src="/franleplant.webp">
+  </header>
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}

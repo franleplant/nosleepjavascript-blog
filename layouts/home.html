@@ -1,0 +1,44 @@
+{{ define "main" }}
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>NoSleep<br><span>Javascript</span><i aria-hidden="true"></i></h1>
+      <p>Programming, software design, and tech culture by <a href="/about/">Fran Guijarro</a>.</p>
+    </div>
+    <img src="/midnight.webp" fetchpriority="high" width="1536" height="1024" alt="A cat sleeps by a glowing computer above a moonlit city.">
+  </div>
+</div>
+{{ $posts := site.RegularPages.ByDate.Reverse }}
+<section id="articles" class="wrap" aria-labelledby="articles-title">
+  <div class="toolbar">
+    <h2 id="articles-title">Articles <span aria-live="polite">{{ len $posts }}</span></h2>
+    <form role="search" class="controls">
+      <label class="search">{{ partial "icon" "search" }}
+        <input type="search" autocomplete="off" placeholder="Search articles" aria-label="Search articles" aria-keyshortcuts="/">
+        <kbd>/</kbd>
+      </label>
+      <label class="topics">
+        {{ partial "icon" "filter" }}
+        <select aria-label="Filter by topic">
+          <option value="">All topics</option>
+          {{ range $posts.GroupByParam "topic" }}<option>{{ .Key }}</option>{{ end }}
+        </select>
+        {{ partial "icon" "down" }}
+      </label>
+    </form>
+  </div>
+  <div id="archive">
+    {{ range $posts }}
+      <article data-topic="{{ .Params.topic }}" data-keywords="{{ delimit (.Params.tags | default slice) " " }} {{ .Description }} {{ .Params.author }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+        <div>
+          <h3><a href="{{ .RelPermalink }}">{{ if .Draft }}[Draft] {{ end }}{{ .Title }}</a></h3>
+          <div class="meta"><span class="topic">{{ .Params.topic | default "Programming" }}</span> <span>{{ .ReadingTime }} min read</span></div>
+        </div>
+        {{ partial "icon" "arrow" }}
+      </article>
+    {{ end }}
+  </div>
+  <div id="empty" hidden>No articles match. <button type="button">Clear filters</button></div>
+</section>
+{{ end }}

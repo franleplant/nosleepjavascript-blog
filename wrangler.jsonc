@@ -1,0 +1,15 @@
+{
+  "name": "nosleepjavascript",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "nosleepjavascript.com/*", "zone_name": "nosleepjavascript.com" },
+    { "pattern": "www.nosleepjavascript.com/*", "zone_name": "nosleepjavascript.com" }
+  ],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
