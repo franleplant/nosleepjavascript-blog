@@ -4,7 +4,7 @@ date: "2020-04-13T20:12:03.284Z"
 author: nacho
 lastmod: 2026-12-17T10:30:00-03:00
 searchTitle: "TypeScript game tutorial with PixiJS 8 and a live demo"
-description: "Try an interactive jump, download a working TypeScript and PixiJS 8 example, then build a dinosaur runner with input, scoring and collision detection."
+description: "Use elapsed time to calculate a jump so the height stays the same at 60 and 120 Hz. Try it in PixiJS 8, then explore the original TypeScript runner in PixiJS 5."
 topic: JavaScript
 tags:
   - browser

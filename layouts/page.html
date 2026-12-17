@@ -6,7 +6,7 @@
     <div class="by-topic" data-topic="{{ .Params.topic }}">
       {{ partial "stamp" . }}
       <div class="meta">
-        <span class="topic">{{ .Params.topic | default "Programming" }}</span>
+        {{ range .GetTerms "topic" }}<a class="topic" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
         {{ if .Lastmod.After .Date }}
           <span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>
@@ -15,17 +15,21 @@
       </div>
     </div>
     <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p id="article-summary" class="deck">{{ . }}</p>{{ end }}
     <div class="byline">
       {{ with index hugo.Data.authors (.Params.author | default "franleplant") }}
-        <a class="author" href="{{ .url }}"><img width="36" height="36" alt="" src="{{ .avatar }}">{{ .name }}</a>
+        <a class="author" rel="author" href="{{ .url }}"><img width="36" height="36" alt="" src="{{ .avatar }}">{{ .name }}</a>
       {{ end }}
-      <button type="button" class="share" hidden>{{ partial "icon" "link" }}<span aria-live="polite">Copy link</span></button>
+      <div class="actions">
+        {{ with .OutputFormats.Get "markdown" }}<a href="{{ .RelPermalink }}" type="text/markdown">Markdown</a>{{ end }}
+        <button type="button" class="share" hidden>{{ partial "icon" "link" }}<span aria-live="polite">Copy link</span></button>
+      </div>
     </div>
   </header>
-  {{ if gt (len .Fragments.HeadingsMap) 3 }}
+  {{ if gt (len .Fragments.HeadingsMap) 1 }}
     <details id="table-of-contents">
       <summary>On this page {{ partial "icon" "down" }}</summary>
-      {{ .TableOfContents }}
+      {{ .TableOfContents | replaceRE `<nav ` `<nav aria-label="On this page" ` | replaceRE ": " " – " | safeHTML }}
     </details>
   {{ end }}
   <div class="prose">{{ .Content }}</div>
@@ -36,7 +40,7 @@
   {{ with first 2 (site.RegularPages.Related .) }}
   <nav class="neighbors" aria-label="More articles">
     {{ range . }}
-      <a href="{{ .RelPermalink }}">{{ partial "stamp" . }}<div><span>More in {{ .Params.topic | default "Programming" }}</span>{{ .Title }}</div></a>
+      <a href="{{ .RelPermalink }}">{{ partial "stamp" . }}<div><span>More in {{ .Params.topic | default "Programming" }}</span>{{ replace .Title ": " " – " }}</div></a>
     {{ end }}
   </nav>
   {{ end }}

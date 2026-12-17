@@ -2,7 +2,7 @@
 title: Using Azure Functions to create a page view counter
 date: "2019-12-26T22:12:03.284Z"
 author: nacho
-description: "Build a page view counter for a static blog with Azure Functions and storage. Follow the original Visual Studio example from setup to deployment."
+description: "A static page sends its URL to an HTTP-triggered Azure Function. The function uses that URL as a key to store and update the view count in Azure Table Storage."
 topic: Engineering
 tags:
   - azure functions

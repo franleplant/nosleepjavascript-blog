@@ -5,6 +5,13 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://igamigo.github.io; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
 /fonts/*
   Cache-Control: public, max-age=2592000
+/
+  Link: </articles.json>; rel="alternate"; type="application/json", </llms.txt>; rel="help"; type="text/plain"
+/:slug/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://nosleepjavascript.com/:slug/>; rel="canonical"
+/llms-full.txt
+  X-Robots-Tag: noindex
 /intro-to-gamedev/*.ts
   Content-Type: text/plain; charset=utf-8
   Content-Disposition: attachment

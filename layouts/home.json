@@ -1,0 +1,19 @@
+{{- $articles := slice -}}
+{{- range site.RegularPages.ByLastmod.Reverse -}}
+  {{- $author := index hugo.Data.authors (.Params.author | default "franleplant") -}}
+  {{- $topic := index (.GetTerms "topic") 0 -}}
+  {{- $articles = $articles | append (dict
+    "title" .Title
+    "description" .Description
+    "url" .Permalink
+    "markdown" (.OutputFormats.Get "markdown").Permalink
+    "author" (dict "name" $author.name "url" ($author.url | absURL))
+    "datePublished" .Date
+    "dateModified" .Lastmod
+    "topic" $topic.Title
+    "topicUrl" $topic.Permalink
+    "tags" (.Params.tags | default slice)
+    "sections" (partial "sections" (dict "headings" .Fragments.Headings "url" .Permalink))
+  ) -}}
+{{- end -}}
+{{- dict "site" site.Title "url" site.BaseURL "articles" $articles | jsonify -}}

@@ -6,5 +6,6 @@
     <img class="portrait" alt="Fran Guijarro" width="100" height="100" src="/franleplant.webp">
   </header>
   <div class="prose">{{ .Content }}</div>
+  {{ with .OutputFormats.Get "markdown" }}<a href="{{ .RelPermalink }}" type="text/markdown">Read in Markdown</a>{{ end }}
 </article>
 {{ end }}

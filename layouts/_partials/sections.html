@@ -1,0 +1,15 @@
+{{/* A flat outline in document order, including nested and hand-named headings. */}}
+{{- $sections := slice -}}
+{{- range .headings -}}
+  {{- if .ID -}}
+    {{- $sections = $sections | append (dict
+      "title" (.Title | plainify | htmlUnescape)
+      "level" .Level
+      "url" (printf "%s#%s" $.url .ID)
+    ) -}}
+  {{- end -}}
+  {{- with .Headings -}}
+    {{- $sections = $sections | append (partial "sections" (dict "headings" . "url" $.url)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $sections -}}

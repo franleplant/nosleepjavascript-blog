@@ -1,6 +1,6 @@
 HUGO := $(if $(wildcard .bin/hugo),.bin/hugo,hugo)
 
-.PHONY: preview new build publish
+.PHONY: preview new build check publish
 preview:
 	$(HUGO) server --renderToMemory --buildDrafts --buildFuture
 
@@ -10,6 +10,9 @@ new:
 
 build:
 	$(HUGO) --cleanDestinationDir --minify --panicOnWarning
+
+check: build
+	$(HUGO) list published | python3 tests/check_site.py
 
 publish: build
 	@test "$$(git branch --show-current)" = develop || { echo 'Publish from develop.'; exit 1; }

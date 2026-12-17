@@ -4,7 +4,8 @@ date: 2021-01-08
 author: franleplant
 lastmod: 2026-12-17T10:30:00-03:00
 searchTitle: "Is JavaScript a good programming language?"
-description: "Is JavaScript a good fit for your project? Run a short event loop experiment and compare trade-offs in JavaScript, Rust and PHP."
+description: "JavaScript can keep a gallery responsive while it waits for images. Resizing them on the main thread can freeze the page, even inside an async function."
+image: meme.jpg
 topic: JavaScript
 tags:
   - typescript

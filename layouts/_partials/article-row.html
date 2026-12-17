@@ -1,0 +1,24 @@
+{{- $home := .home -}}
+{{- with .post -}}
+  {{ $author := index hugo.Data.authors (.Params.author | default "franleplant") }}
+  <article data-topic="{{ .Params.topic }}"
+    {{ if $home }}
+      data-keywords="{{ delimit (.Params.tags | default slice) " " }} {{ .Params.searchTitle }} {{ .Params.author }} {{ $author.name }}"
+      data-sections="{{ partial "sections" (dict "headings" .Fragments.Headings "url" "") | jsonify }}"
+    {{ end }}>
+    {{ partial "stamp" . }}
+    <div>
+      {{ if $home }}<h3>{{ else }}<h2>{{ end }}
+        <a href="{{ .RelPermalink }}">{{ if .Draft }}[Draft] {{ end }}{{ replace .Title ": " " – " }}</a>
+      {{ if $home }}</h3>{{ else }}</h2>{{ end }}
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ if $home }}<a class="section-match" hidden></a>{{ end }}
+      <div class="meta">
+        {{ if $home }}<span class="topic">{{ .Params.topic }}</span>{{ else }}<span>{{ $author.name }}</span>{{ end }}
+        <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ if .Lastmod.After .Date }}Updated {{ end }}{{ .Lastmod.Format "Jan 2, 2006" }}</time>
+        <span>{{ math.Max 1 .ReadingTime }} min<span class="suffix"> read</span></span>
+      </div>
+    </div>
+    {{ partial "icon" "arrow" }}
+  </article>
+{{- end -}}

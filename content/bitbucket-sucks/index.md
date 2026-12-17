@@ -2,7 +2,8 @@
 title: Bitbucket is developer hell
 date: "2020-11-20"
 author: franleplant
-description: "Why did pull request reviews feel so painful in Bitbucket? A developer's account of lost comments, Markdown formatting and large diffs in 2020."
+description: "In 2020, expanding a diff in Bitbucket could trigger a warning about losing a comment. These recordings show that prompt, broken copy and paste, and Markdown quirks."
+image: copypastev3.gif
 topic: Tech culture
 tags:
   - Bitbucket

@@ -2,9 +2,8 @@
 title: "Breaking the iframe frontier: ibridge"
 date: 2020-12-11
 author: franleplant
-description:
-  "Introducing ibridge, a tiny, typesafe, promise-based library
-  for bidirectional and secure iframe communication."
+description: "With ibridge, a parent page can call a function inside an iframe and await the result. Both sides can also send events through a typed TypeScript API."
+image: logs.png
 topic: JavaScript
 tags:
   - browser

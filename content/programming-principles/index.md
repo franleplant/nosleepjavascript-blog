@@ -2,11 +2,7 @@
 title: "Secrets of a Tech Lead: Programming Principles"
 date: "2020-11-27"
 author: franleplant
-description: "
-  Let's cover the main programming principles I have developed. They act as a Technical Compass
-  that help me navigate all the decision I have to make constantly; ranging from the high level architectural to the low
-  level naming, function structures, etc.
-"
+description: "When two designs compete, favor clarity first, then simplicity, then consistency. The same priorities guide naming, architecture and code reviews."
 topic: Engineering
 tags:
   - Tech Lead

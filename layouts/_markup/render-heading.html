@@ -1,1 +1,1 @@
-<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }} <a class="anchor" aria-label="Link to this section" href="#{{ .Anchor }}">#</a></h{{ .Level }}>
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }} <a class="anchor" aria-label="Link to {{ replace .PlainText ": " " – " }}" href="#{{ .Anchor }}">#</a></h{{ .Level }}>

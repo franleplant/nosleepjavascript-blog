@@ -3,40 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{ $title := cond .IsHome site.Title (printf "%s | %s" (.Params.searchTitle | default .Title) site.Title) }}
-  {{ $summary := or .Description site.Params.description | strings.TrimSpace }}
-  <title>{{ $title }}</title>
-  <meta name="description" content="{{ $summary }}">
-  <link rel="canonical" href="{{ .Permalink }}">
-  <meta property="og:title" content="{{ $title }}">
-  <meta property="og:description" content="{{ $summary }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-  <meta property="og:image" content="{{ "midnight.webp" | absURL }}">
-  {{ if .IsPage }}
-    {{ $author := index hugo.Data.authors (.Params.author | default "franleplant") }}
-    {{ $published := .Date.Format "2006-01-02T15:04:05Z07:00" }}
-    <meta property="article:published_time" content="{{ $published }}">
-    {{ $post := dict
-      "@context" "https://schema.org"
-      "@type" "BlogPosting"
-      "headline" .Title
-      "description" $summary
-      "author" (dict "@type" "Person" "name" $author.name "url" ($author.url | absURL))
-      "datePublished" $published
-      "mainEntityOfPage" .Permalink
-      "articleSection" (.Params.topic | default "Programming")
-    }}
-    {{ if .Lastmod.After .Date }}
-      {{ $modified := .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}
-      {{ $post = merge $post (dict "dateModified" $modified) }}
-      <meta property="article:modified_time" content="{{ $modified }}">
-    {{ end }}
-    <script type="application/ld+json">{{ $post }}</script>
-  {{ end }}
-  <meta name="twitter:card" content="summary_large_image">
+  {{ partial "metadata" . }}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/rss.xml">
   <link rel="preload" href="/fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
   {{ with resources.Get "theme.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
   {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
@@ -56,6 +24,7 @@
       </a>
       <nav aria-label="Main">
         <a href="/#articles" {{ if .IsHome }}aria-current="page"{{ end }}>Articles</a>
+        <a href="/topics/" {{ if eq .Kind "taxonomy" }}aria-current="page"{{ else if eq .Kind "term" }}aria-current="true"{{ end }}>Topics</a>
         <a href="/about/" {{ if .IsSection }}aria-current="page"{{ end }}>About</a>
         <a href="/rss.xml" aria-label="RSS feed">{{ partial "icon" "rss" }}<span>RSS</span></a>
         <button class="theme" type="button" aria-label="Switch reading theme"><span class="switch" aria-hidden="true"><i></i></span></button>
@@ -68,6 +37,8 @@
     <a href="https://github.com/franleplant">GitHub</a>
     <a href="mailto:nosleeptechblog@gmail.com">Email</a>
     <a href="/rss.xml">RSS</a>
+    <a href="/articles.json">Article index (JSON)</a>
+    <a href="/llms.txt">llms.txt</a>
   </footer>
 </body>
 </html>

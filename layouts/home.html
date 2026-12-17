@@ -18,14 +18,14 @@
 <section id="articles" class="wrap" aria-labelledby="articles-title">
   <div class="toolbar">
     <h2 id="articles-title">Articles <span aria-live="polite">{{ len $posts }}</span></h2>
-    <form role="search" class="controls">
+    <form role="search" class="controls" action="/#articles">
       <label class="search">{{ partial "icon" "search" }}
-        <input type="search" autocomplete="off" placeholder="Search articles" aria-label="Search articles" aria-keyshortcuts="/">
+        <input type="search" name="q" aria-controls="archive" autocomplete="off" placeholder="Search articles" aria-label="Search articles" aria-keyshortcuts="/">
         <kbd>/</kbd>
       </label>
       <label class="topics">
         {{ partial "icon" "filter" }}
-        <select aria-label="Filter by topic">
+        <select name="topic" aria-controls="archive" aria-label="Filter by topic">
           <option value="">All topics</option>
           {{ range $posts.GroupByParam "topic" }}<option>{{ .Key }}</option>{{ end }}
         </select>
@@ -35,18 +35,7 @@
   </div>
   <div id="archive">
     {{ range $posts }}
-      <article data-topic="{{ .Params.topic }}" data-keywords="{{ delimit (.Params.tags | default slice) " " }} {{ .Description }} {{ .Params.searchTitle }} {{ .Params.author }}">
-        {{ partial "stamp" . }}
-        <div>
-          <h3><a href="{{ .RelPermalink }}">{{ if .Draft }}[Draft] {{ end }}{{ .Title }}</a></h3>
-          <div class="meta">
-            <span class="topic">{{ .Params.topic | default "Programming" }}</span>
-            <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ if .Lastmod.After .Date }}Updated {{ end }}{{ .Lastmod.Format "Jan 2, 2006" }}</time>
-            <span>{{ math.Max 1 .ReadingTime }} min<span class="suffix"> read</span></span>
-          </div>
-        </div>
-        {{ partial "icon" "arrow" }}
-      </article>
+      {{ partial "article-row" (dict "post" . "home" true) }}
     {{ end }}
   </div>
   <div id="empty" hidden>

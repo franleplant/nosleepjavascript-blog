@@ -3,7 +3,7 @@ title: Create a blog with Gatsby.js
 date: "2019-12-23T22:12:03.284Z"
 author: franleplant
 searchTitle: "Building a Gatsby blog with GitHub Pages and Actions"
-description: "How the original NoSleep Javascript blog used Gatsby, Markdown and GraphQL, with automatic deployment to GitHub Pages through GitHub Actions."
+description: "The original blog used Gatsby to turn Markdown into static pages. A push to the develop branch triggered a GitHub Actions deployment to GitHub Pages."
 todo:
   - in the future it would be nice to add a section on to how to deploy to azure
 topic: Engineering

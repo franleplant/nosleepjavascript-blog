@@ -2,9 +2,8 @@
 title: Cardano will never have smart contracts
 date: 2021-08-31
 author: franleplant
-description: "
-  Let's talk about the upcoming Cardano Alonzo hard fork and what we are going to see in the future
-"
+description: "Why call them smart transactions? In Cardano’s EUTxO model, an app builds a transaction off-chain and a validator checks whether it can spend an output."
+image: utxo.jpg
 topic: Web3
 tags:
   - cardano

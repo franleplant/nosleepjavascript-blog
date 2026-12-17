@@ -2,11 +2,7 @@
 title: How to write CHANGELOGs
 date: 2020-05-07
 author: franleplant
-description:
-  "Whether you are working on an open source library or an internal private library you
-should master the art of CHANGELOG. This is a fundamental not-code part of maintaining
-libraries and enables consumers to understand what they can expect when moving
-from version to version."
+description: "List releases newest first with a version and date. Group changes by what users will notice, and flag breaking changes so readers can plan their upgrade."
 topic: Engineering
 tags:
   - Open Source

@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $directory := eq .Kind "taxonomy" }}
+<div class="reading directory">
+  <header class="intro">
+    {{ if $directory }}
+      <a href="/#articles" class="back">{{ partial "icon" "arrow" }} All articles</a>
+    {{ else }}
+      <a href="/topics/" class="back">{{ partial "icon" "arrow" }} All topics</a>
+    {{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="deck">{{ . }}</p>{{ end }}
+  </header>
+  <div id="archive">
+    {{ if $directory }}
+      {{ range .Pages.ByTitle }}
+        <article data-topic="{{ .Title }}">
+          {{ with index .Pages.ByLastmod.Reverse 0 }}{{ partial "stamp" . }}{{ end }}
+          <div>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+            <div class="meta"><span class="topic">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "article" "articles" }}</span></div>
+          </div>
+          {{ partial "icon" "arrow" }}
+        </article>
+      {{ end }}
+    {{ else }}
+      {{ range .Pages.ByLastmod.Reverse }}
+        {{ partial "article-row" (dict "post" . "home" false) }}
+      {{ end }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}

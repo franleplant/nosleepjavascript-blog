@@ -1,0 +1,10 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+[Article index]({{ (site.Home.OutputFormats.Get "llms").Permalink }})
+{{ range site.RegularPages.ByLastmod.Reverse }}
+---
+
+{{ partial "markdown.md" . | strings.TrimSpace }}
+{{ end -}}

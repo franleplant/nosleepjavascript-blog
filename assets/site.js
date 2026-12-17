@@ -37,15 +37,27 @@ function archive(form) {
   const topic = form.querySelector("select")
   const count = document.querySelector("#articles-title span")
   const empty = document.querySelector("#empty")
-  const rows = Array.from(document.querySelectorAll("#archive article"), row => ({
-    row, text: [row.textContent, row.dataset.keywords].join(" ").toLowerCase()
-  }))
+  const list = document.querySelector("#archive")
+  const rows = Array.from(list.querySelectorAll("article"), row => {
+    const sections = JSON.parse(row.dataset.sections)
+    const text = [row.textContent, row.dataset.keywords, ...sections.map(s => s.title)].join(" ").toLowerCase()
+    return {row, text, sections, url: row.querySelector("h3 a").href, jump: row.querySelector(".section-match")}
+  })
   function filter() {
-    const words = input.value.toLowerCase().trim().split(/\s+/)
+    const query = input.value.toLowerCase().trim()
+    const words = query.split(/\s+/)
+    list.classList.toggle("filtered", Boolean(query || topic.value))
     let visible = 0
-    for (const {row, text} of rows) {
+    for (const {row, text, sections, url, jump} of rows) {
       row.hidden = (topic.value && row.dataset.topic !== topic.value) || !words.every(word => text.includes(word))
-      if (!row.hidden) visible++
+      if (row.hidden) continue
+      visible++
+      const match = query.length >= 3 && sections.find(s => words.every(word => s.title.toLowerCase().includes(word)))
+      jump.hidden = !match
+      if (match) {
+        jump.href = url + match.url
+        jump.textContent = "Jump to " + match.title
+      }
     }
     empty.hidden = visible > 0
     count.textContent = visible

@@ -2,7 +2,7 @@
 title: "Introducing Carolus: decentralized, uncensorable and on-chain newspaper"
 date: 2022-01-29
 author: franleplant
-description: "How I built a newspaper on Polygon where anyone can publish an article and store it entirely on-chain."
+description: "Carolus stores each news article on Polygon as an ERC-721 token. The prototype explores publishing fees, reader votes and who gets to moderate the paper."
 topic: Web3
 tags:
   - ethereum
@@ -31,7 +31,7 @@ Other models of storage are possible but the purest, more secure but most expens
 To avoid paying obscene fees I chose a [Layer2 scaling solution][18]: [Polygon][19], which is one of the most important
 L2 currently and has a great future.
 
-### What if the news are _objectively_ harmful?
+## What if the news are _objectively_ harmful?
 
 > I won't dwell too much what this actually means in this post, let me know if you are interested in exploring this topic further.
 
@@ -50,7 +50,7 @@ As this is still a beta product or an experiment even I am leaving an emergency 
 remove _harmful_ content. I can only promise I will use it only to remove really bad things and never to
 censure someones opinion. Eventually this kill switch could be removed altogether.
 
-### Forking
+## Forking
 
 In future iterations I plan to add a _forking_ functionality.
 If the controlling moderator (individual or DAO) starts censoring more than its fair share,
@@ -59,16 +59,16 @@ deploy a new front-end and avoid the censorship altogether.
 
 This would include concrete instructions, scripts and general documentation to make this mechanism as easy as possible.
 
-### Carolus Treasury
+## Carolus Treasury
 
 In this early beta project the treasury will be used to finance the development of Carolus,
 if it becomes large enough I plan to release a more comprehensive strategy to use it for the common good.
 
-### Why the name: Carolus?
+## Why the name: Carolus?
 
 [Johann Carolus][20] was the publisher of the first newspaper. Carolus is probably one of the first web3 newspaper.
 
-### Closing
+## Closing
 
 All the code is open source: [contract][12], [api][13] and [client][14].
 

@@ -2,9 +2,7 @@
 title: NoSleep Javascript 2020 in review and plans for 2021
 date: "2021-01-02"
 author: franleplant
-description:
-  "Let's talk about the amazing growth we've seen in 2020 and what
-  plans we have for 2021. Thank you!"
+description: "Docker and React performance topped the blog’s most popular posts in 2020. Plans for 2021 included Rust, WebAssembly and the human side of software work."
 topic: Tech culture
 tags:
   - year in review

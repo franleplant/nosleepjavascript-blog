@@ -5,6 +5,7 @@ author: franleplant
 lastmod: 2026-12-17T10:30:00-03:00
 searchTitle: "Tanner Linsley interview on React Query and open source"
 description: "Tanner Linsley explains how Redux, React Hooks and Draqula led him to create React Query, and how he balanced a startup with open source work."
+image: tanner.jpg
 topic: React
 tags:
   - react

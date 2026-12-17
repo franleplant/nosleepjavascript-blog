@@ -3,7 +3,7 @@ title: Stop using Redux for Data Fetching, use this instead
 date: "2020-11-10"
 author: franleplant
 searchTitle: "React Query vs. Redux for data fetching"
-description: "Walk through the work of fetching data with Redux, then see how React Query handles requests and caching with less application code."
+description: "React Query caches server data by query key and tracks loading and errors. The Redux example shows how much of that work used to fall to application code."
 topic: React
 tags:
   - TypeScript

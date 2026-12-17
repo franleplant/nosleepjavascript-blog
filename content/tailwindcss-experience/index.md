@@ -2,9 +2,7 @@
 title: Rewriting the NSJS blog in Tailwind Css
 date: "2021-04-18"
 author: franleplant
-description:
-  "My blog has been long overdue for some aesthetic love and I decided to give Tailwind
-  a run for its money. This is my experience."
+description: "Tailwind made it easy to reuse styles across React and Markdown in the 2021 redesign. Three ways to manage long class lists show the trade-offs in React."
 topic: CSS
 tags:
   - tailwindcss

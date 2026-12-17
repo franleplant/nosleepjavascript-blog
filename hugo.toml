@@ -1,28 +1,60 @@
 baseURL = "https://nosleepjavascript.com/"
 title = "NoSleep Javascript"
 timeZone = "America/Argentina/Buenos_Aires"
-disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
+capitalizeListTitles = false
 
 [params]
-description = "Fran Guijarro writes about programming, software design, and tech culture."
+description = "Programming tutorials and essays on JavaScript, React, Node.js, software design, and tech culture by Fran Guijarro and Ignacio Amigo."
+
+[taxonomies]
+topic = "topic"
+
+[[cascade]]
+[cascade.target]
+kind = "page"
+[cascade.params]
+topic = "Programming"
+
+[permalinks.taxonomy]
+topic = "/topics/"
+
+[permalinks.term]
+topic = "/topics/:slug/"
 
 [outputFormats.rss]
 baseName = "rss"
+
+[outputFormats.json]
+baseName = "articles"
+
+[outputFormats.llms]
+baseName = "llms"
+mediaType = "text/plain"
+isPlainText = true
+
+[outputFormats.full]
+baseName = "llms-full"
+mediaType = "text/plain"
+isPlainText = true
 
 [markup.goldmark.renderer]
 unsafe = true
 
 [markup.tableOfContents]
 startLevel = 2
-endLevel = 3
+endLevel = 6
 
 [markup.highlight]
 style = "catppuccin-mocha"
 guessSyntax = false
 
 [outputs]
-section = ["html"]
+home = ["html", "rss", "json", "llms", "full"]
+page = ["html", "markdown"]
+section = ["html", "markdown"]
+taxonomy = ["html"]
+term = ["html"]
 
 [related]
 includeNewer = true

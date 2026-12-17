@@ -1,0 +1,21 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Each Markdown article links to the original page for citation. Check publication and revision dates for the versions covered by older tutorials.
+
+## Navigation
+
+- [Article index with section links (JSON)]({{ (site.Home.OutputFormats.Get "json").Permalink }})
+- [All articles in one Markdown file]({{ (site.Home.OutputFormats.Get "full").Permalink }})
+- [All articles]({{ site.BaseURL }}#articles)
+- [Browse by topic]({{ "topics/" | absURL }})
+- [About the authors]({{ ((site.GetPage "/about").OutputFormats.Get "markdown").Permalink }})
+- [RSS feed]({{ (site.Home.OutputFormats.Get "rss").Permalink }})
+- [Sitemap]({{ "sitemap.xml" | absURL }})
+{{ range site.Taxonomies.topic.Alphabetical }}
+## {{ .Page.Title }}
+{{ range .Pages.ByLastmod.Reverse }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}): {{ .Description | strings.TrimSpace }} ({{ if .Lastmod.After .Date }}Updated {{ end }}{{ .Lastmod.Format "2006-01-02" }})
+{{- end }}
+{{ end -}}

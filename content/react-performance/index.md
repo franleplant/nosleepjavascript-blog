@@ -2,11 +2,8 @@
 title: React is slow, what now?
 date: "2020-12-04"
 author: franleplant
-description:
-  "We study React applications performance from the ground up, the processes involved, the tools
-  to measure and identify slow parts, the important metrics to take in account, how these impact the UX
-  and the various ways there are available to make applications super fast and smooth.
-  Grab a cup of coffee and enjoy the ride."
+description: "Profile the slow interaction first. If rendering is the bottleneck, check why components rendered before trying memoization or virtualizing a long list."
+image: propsChanged.png
 topic: React
 tags:
   - React

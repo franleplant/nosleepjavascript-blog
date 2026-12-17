@@ -15,13 +15,30 @@ make preview
 
 Open [localhost:1313](http://localhost:1313) and edit `content/my-first-post/index.md`. The folder name is the public URL, so keep it stable. Preview includes drafts and future posts. Save the file to reload the browser.
 
-- Change the generated title and date. Write a short description for search results and link previews. An optional `searchTitle` sets a shorter browser and share title while keeping the original headline in the article and RSS.
+- Change the generated title and date. Use `description` to answer the main question or state the takeaway in one or two sentences. Include the version or year when it matters. Readers see this under the headline, in search results and on topic pages. The same text goes into link previews, structured data, RSS and the article index.
+- An optional `searchTitle` sets a shorter browser and share title while keeping the original headline in the article and RSS. Set `image` to a representative image filename from the post folder to use it for link previews and article metadata.
 - For a substantive update, set `lastmod: YYYY-MM-DD` to the actual revision date and leave `date` alone. The archive orders posts by latest revision, article pages show both dates, and the feed keeps the original publication dates.
-- Set one `topic` for the archive dropdown. New topics appear automatically. Add optional search terms in `tags`, for example `[react, performance]`. Hugo uses both fields to suggest related reading.
+- Set one `topic` for the archive dropdown and the linked topic pages. New topics appear automatically. To write an introduction for one, follow [the React example](content/topic/react/_index.md). Add optional search terms in `tags`, for example `[react, performance]`. Hugo uses both fields to suggest related reading.
 - Each new post gets a pixel illustration automatically. To choose one yourself, set `art: 27` for the coffee mug or pick 1 to 32 from [the first sheet](static/objects.webp) and [the second sheet](static/objects-2.webp), counted left to right, row by row.
 - Write Markdown below the second line of three dashes. Start section headings at `##`. Use fenced code blocks with the language after the opening backticks.
 - Put images beside the Markdown and write `![Description](./screenshot.png)`. Only include files intended for publication. Posts allow trusted inline HTML.
 - Leave `draft: true` until the article is ready. Two historical work-in-progress pieces live outside the site under `drafts/`.
+
+## Finding and citing articles
+
+Hugo builds these routes from the same posts as the HTML archive. Preview includes drafts and future posts. The production build excludes them.
+
+| Route | Contents |
+| --- | --- |
+| `/topics/` | Topic directory and article lists that work without JavaScript |
+| `/llms.txt` | Short guide with summaries and Markdown links grouped by topic |
+| `/articles.json` | Articles ordered by revision date, with authors, dates, tags, Markdown URLs and direct links to each heading |
+| `/<slug>/index.md` | A single post with its byline, original URL, summary, code and links. The About page also has a Markdown edition. |
+| `/llms-full.txt` | All posts in one file for full-text searches |
+
+Use the HTML URL or a section URL from `articles.json` for citations. Archive search also matches author names and section headings. Try searching for `virtualization` to jump into the React performance guide.
+
+Run `make check` with Python 3 to build and check the site offline. It compares the published posts with the indexes and feed, checks structured data and internal links, and verifies that fenced code survives the Markdown export.
 
 ## Publish
 

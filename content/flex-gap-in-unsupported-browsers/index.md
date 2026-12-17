@@ -4,7 +4,8 @@ date: "2021-04-23"
 author: franleplant
 lastmod: 2026-12-17T10:30:00-03:00
 searchTitle: "CSS flexbox gap support and a margin fallback"
-description: "Check flex gap support in a browser with a two-item test. Learn why @supports can get it wrong and how to use margins on older Safari versions."
+description: "To test flex gap, measure the space between two flex items. Older Safari can pass a CSS feature query through grid support and still need a margin fallback."
+image: comp.png
 topic: CSS
 tags:
   - css

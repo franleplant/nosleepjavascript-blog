@@ -2,7 +2,7 @@
 title: Thinking about startups
 date: 2021-01-18
 author: franleplant
-description: "For my entire life I've always wanted to change the world, perhaps the time is ripe for me to do just that."
+description: "After two years as an unofficial tech lead, Fran weighs starting a company and explores Y Combinator’s application process and Startup School."
 topic: Tech culture
 tags:
   - y combinator

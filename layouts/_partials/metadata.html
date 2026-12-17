@@ -1,0 +1,78 @@
+{{- $title := cond .IsHome site.Title (printf "%s | %s" (.Params.searchTitle | default .Title) site.Title) -}}
+{{- $summary := or .Description site.Params.description | strings.TrimSpace -}}
+{{- if and (eq .Kind "term") (not .Description) -}}
+  {{- $summary = printf "Browse articles about %s on %s." .Title site.Title -}}
+{{- end -}}
+{{- $image := .Resources.Get .Params.image -}}
+<title>{{ $title }}</title>
+{{ if eq .Kind "404" }}
+  <meta name="robots" content="noindex">
+{{ else }}
+  <meta name="description" content="{{ $summary }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $summary }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:image" content="{{ with $image }}{{ .Permalink }}{{ else }}{{ "midnight.webp" | absURL }}{{ end }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  {{ $website := dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "name" site.Title "url" site.BaseURL }}
+  {{ $schema := dict "@context" "https://schema.org" "url" .Permalink "description" $summary "inLanguage" site.Language.Lang }}
+  {{ if .IsHome }}
+    {{ $schema = merge $schema $website }}
+  {{ else }}
+    {{ $schema = merge $schema (dict "isPartOf" $website) }}
+  {{ end }}
+
+  {{ if .IsPage }}
+    {{ $author := index hugo.Data.authors (.Params.author | default "franleplant") }}
+    <meta name="author" content="{{ $author.name }}">
+    <meta property="article:section" content="{{ .Params.topic }}">
+    <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+    {{ $schema = merge $schema (dict
+      "@type" "BlogPosting"
+      "headline" .Title
+      "author" (dict "@type" "Person" "name" $author.name "url" ($author.url | absURL))
+      "datePublished" .Date
+      "mainEntityOfPage" .Permalink
+      "articleSection" .Params.topic
+      "wordCount" .WordCount
+    ) }}
+    {{ with .Params.tags }}{{ $schema = merge $schema (dict "keywords" .) }}{{ end }}
+    {{ with $image }}{{ $schema = merge $schema (dict "image" .Permalink) }}{{ end }}
+    {{ if .Lastmod.After .Date }}
+      {{ $schema = merge $schema (dict "dateModified" .Lastmod) }}
+      <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+    {{ end }}
+  {{ else if .IsSection }}
+    {{ $author := hugo.Data.authors.franleplant }}
+    {{ $schema = merge $schema (dict
+      "@type" "AboutPage" "name" .Title
+      "mainEntity" (dict "@type" "Person" "name" $author.name "url" .Permalink
+        "image" ($author.avatar | absURL) "sameAs" (slice "https://github.com/franleplant"))
+    ) }}
+  {{ else }}
+    {{ $pages := .Pages.ByLastmod.Reverse }}
+    {{ if .IsHome }}
+      {{ $pages = site.RegularPages.ByLastmod.Reverse }}
+    {{ else }}
+      {{ if eq .Kind "taxonomy" }}{{ $pages = .Pages.ByTitle }}{{ end }}
+      {{ $schema = merge $schema (dict "@type" "CollectionPage" "name" .Title) }}
+    {{ end }}
+    {{ $items := slice }}
+    {{ range $i, $page := $pages }}
+      {{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" .Title "url" .Permalink) }}
+    {{ end }}
+    {{ $schema = merge $schema (dict "mainEntity" (dict "@type" "ItemList" "itemListElement" $items)) }}
+  {{ end }}
+  <script type="application/ld+json">{{ $schema }}</script>
+{{ end }}
+{{ with .OutputFormats.Get "markdown" }}
+  <link rel="alternate" type="text/markdown" title="Markdown" href="{{ .Permalink }}">
+{{ end }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/rss.xml">
+<link rel="{{ if .IsHome }}alternate{{ else }}index{{ end }}" type="application/json" title="Article and section index" href="/articles.json">
+<link rel="help" type="text/plain" title="Guide for agents" href="/llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">

@@ -2,9 +2,7 @@
 title: Essential Docker for Javascript and Front End Developers
 date: "2020-03-10"
 author: franleplant
-description: "Docker has become a widely used
-  technology and chances are you are going to have to deal with it eventually, at least superficially, in your Front End
-  career. Let's cover the basic concepts and day to day useful commands you will likely use when dealing with Docker."
+description: "A Dockerfile describes how to build an image. Run the image as a container, map the app’s port to your machine and use docker logs to debug it."
 topic: Engineering
 tags:
   - Docker

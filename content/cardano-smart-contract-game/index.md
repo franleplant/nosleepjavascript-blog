@@ -2,10 +2,8 @@
 title: Rock-paper-scissors game built in Cardano smart contracts
 date: 2021-08-10
 author: franleplant
-description: "
-  A quick high level overview of how you can write a state machine based smart contract
-  in the upcoming Cardano's Plutus platform for Smart Contracts or Smart Transactions.
-"
+description: "In this Plutus game, the first player commits to a move with a hash. A state machine checks the second move and enforces a deadline for the reveal."
+image: states.jpg
 topic: Web3
 tags:
   - haskell

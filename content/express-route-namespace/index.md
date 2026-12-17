@@ -4,7 +4,7 @@ date: "2020-08-07"
 author: franleplant
 lastmod: 2026-12-17T10:30:00-03:00
 searchTitle: "Express 5 route prefixes and nested routers"
-description: "Group Express routes under /api with Router and app.use. Try a nested route and see when mergeParams is required to access a parent parameter."
+description: "In Express 5, mount a router at /api with app.use. If a nested route needs a parameter from its parent, create the child router with mergeParams set to true."
 topic: Node.js
 tags:
   - Javascript
@@ -255,8 +255,6 @@ app.listen(port, () =>
   )
 );
 ```
-
-Download the code [here](TODO REPO).
 
 I hope this post will ease your way into the NodeJS / Express world
 and will serve as reference in the future.

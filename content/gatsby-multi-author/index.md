@@ -2,9 +2,7 @@
 title: How to support multiple authors in Gatsby.js
 date: 2020-04-27
 author: franleplant
-description:
-  "Gatsby Starter Blog doesn't support multiple authors by default. Let's fix that!
-  And in the Journey we will uncover how to use the file system as source of dynamic data"
+description: "Give each author an ID in a YAML file. Map the author field in each post’s front matter to that ID so Gatsby can query the bio and photo through GraphQL."
 topic: Engineering
 tags:
   - GatsbyJs

@@ -4,7 +4,8 @@ date: "2020-10-23"
 author: franleplant
 lastmod: 2026-12-17T10:30:00-03:00
 searchTitle: "Google login in Node.js with openid-client v6 and Express"
-description: "Migrate Issuer.discover to openid-client v6. Run a local Google sign-in example with Express 5, PKCE, state, nonce and a server-side session."
+description: "For Google login in Express, openid-client v6 replaces Issuer.discover with discovery. The example keeps state, nonce and the PKCE verifier in the session."
+image: flow3.png
 topic: Node.js
 tags:
   - TypeScript

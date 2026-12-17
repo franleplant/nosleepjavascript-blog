@@ -2,7 +2,8 @@
 title: Jest makes unit testing fun again
 date: 2020-11-04
 author: franleplant
-description: "Why I love Jest and why you should consider it for your next project."
+description: "Jest bundles a test runner, assertions, mocks and coverage. Examples show how to replace Sinon spies, mock a module and rerun only the tests you need."
+image: img.jpg
 topic: JavaScript
 tags:
   - jest
