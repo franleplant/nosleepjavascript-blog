@@ -26,6 +26,7 @@
         <a href="/#articles" {{ if .IsHome }}aria-current="page"{{ end }}>Articles</a>
         <a href="/topics/" {{ if eq .Kind "taxonomy" }}aria-current="page"{{ else if eq .Kind "term" }}aria-current="true"{{ end }}>Topics</a>
         <a href="/about/" {{ if .IsSection }}aria-current="page"{{ end }}>About</a>
+        <a href="https://berreta.franleplant.com/" target="_blank" rel="noopener">Magazine</a>
         <a href="/rss.xml" aria-label="RSS feed">{{ partial "icon" "rss" }}<span>RSS</span></a>
         <button class="theme" type="button" aria-label="Switch reading theme"><span class="switch" aria-hidden="true"><i></i></span></button>
       </nav>
@@ -34,6 +35,7 @@
   <main id="main">{{ block "main" . }}{{ end }}</main>
   <footer class="wrap site-footer">
     <a href="/" class="signature"><img alt="" width="25" height="28" src="/logo_min_inverted.svg"> NoSleep Javascript</a>
+    <a href="https://berreta.franleplant.com/">Berreta Futura</a>
     <a href="https://github.com/franleplant">GitHub</a>
     <a href="mailto:nosleeptechblog@gmail.com">Email</a>
     <a href="/rss.xml">RSS</a>
